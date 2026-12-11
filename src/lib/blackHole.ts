@@ -67,7 +67,7 @@ export function createBlackHole() {
                 float outer = exp(-.64 * max(d - 1.24, 0.)) * (1. - smoothstep(3., 5.8, d));
                 float diskLight = (pow(gas, 3.) * 4.3 + .16) * inner * outer;
                 float glow = exp(-abs(y) * 11. - r * .38);
-                float photon = exp(-abs(r-1.) / max(.006, aa));
+                float photon = exp(-abs(r-1.) / max(.006, 1.5 * aa));
                 float arc = exp(-abs(d-1.45-.1*curl)*4.) * (.32 + gas);
                 float energy = (diskLight + .55*arc + .69*glow) * (1. + .26 * p.x/r)
                              + 1.55 * photon + .18 * exp(-abs(r-1.) * 14.);

@@ -103,16 +103,35 @@ export function mountLattice(canvas: HTMLCanvasElement, context: WebGL2Rendering
     const hole = interior ? null : createBlackHole();
     if (hole) scene.add(hole);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = matchMedia("(pointer: coarse), (max-width: 700px)");
     const start = performance.now();
+    let previousTime = start;
+    let scroll = Math.max(0, window.scrollY);
     let frame = 0;
     let timer = 0;
 
-    function render() {
+    function render(now: number) {
         frame = 0;
         clearTimeout(timer);
         if (document.hidden || !canvas.clientHeight) return;
-        const screens = Math.max(0, window.scrollY / canvas.clientHeight);
-        const elapsed = (performance.now() - start) / 1000;
+        const height = canvas.clientHeight;
+        const target = Math.max(0, window.scrollY);
+        const delta = target - scroll;
+        // Touch scroll events can arrive in bursts. Ease only the background
+        // near the lens, and snap to distant anchors without replaying the page.
+        const easing = hole && mobile.matches && !motion.matches &&
+            Math.min(scroll, target) < height && Math.abs(delta) < height &&
+            Math.abs(delta) > .5;
+        if (easing) {
+            const dt = Math.max(1, Math.min(now - previousTime, 40));
+            scroll += delta * (1 - Math.exp(-dt / 55));
+            requestFrame();
+        } else {
+            scroll = target;
+        }
+        previousTime = now;
+        const screens = scroll / height;
+        const elapsed = Math.max(0, now - start) / 1000;
         const moving = !motion.matches;
         if (hole) {
             // Reduced motion uses the still in the header, outside the fixed canvas.
@@ -129,7 +148,7 @@ export function mountLattice(canvas: HTMLCanvasElement, context: WebGL2Rendering
                 u.aspect.value = camera.aspect;
                 u.boost.value = document.documentElement.hasAttribute("data-boosted");
                 // Only the orbiting gas needs frames while the page is idle.
-                timer = window.setTimeout(requestFrame, 1000 / 24);
+                if (!easing) timer = window.setTimeout(requestFrame, 1000 / 24);
             }
         }
         const entry = interior || !moving ? 1 : Math.min(1, Math.max(0, (screens - .48) / .46));
@@ -152,8 +171,8 @@ export function mountLattice(canvas: HTMLCanvasElement, context: WebGL2Rendering
     function resize() {
         const { clientWidth: w, clientHeight: h } = canvas;
         if (!w || !h) return;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5, 1800 / Math.max(w, h)));
-        renderer.setSize(w, h, false);
+        const ratio = Math.min(window.devicePixelRatio, mobile.matches ? 1 : 1.5, 1800 / Math.max(w, h));
+        renderer.setDrawingBufferSize(w, h, ratio);
         renderer.getDrawingBufferSize(frames.material.uniforms.viewport.value);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -173,6 +192,8 @@ export function mountLattice(canvas: HTMLCanvasElement, context: WebGL2Rendering
     canvas.addEventListener("webglcontextrestored", resize);
     updateMotion();
     resize();
+    // Compile the lattice before it first appears during the zoom.
+    if (hole) void renderer.compileAsync(scene, camera);
 
     return () => {
         cancelAnimationFrame(frame);
