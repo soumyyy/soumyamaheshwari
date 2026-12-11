@@ -1,0 +1,22 @@
+.action {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: fit-content;
+  white-space: nowrap;
+  padding: .48rem .8rem;
+  border-radius: 999px;
+  background: #171514;
+  border: 1px solid #ffffff30;
+  color: var(--light-hot);
+  font: 520 .82rem/1.25 var(--font-body);
+  letter-spacing: -.01em;
+}
+.action span { color: var(--light); }
+.action:hover, .action:focus-visible { background: #37161b; border-color: #b5775c; }
+@media (width < 640px) {
+  .action { font-size: .76rem; padding: .46rem .7rem; }
+}

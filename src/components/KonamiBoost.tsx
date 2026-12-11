@@ -17,6 +17,7 @@ export default function KonamiBoost() {
         const onKey = (e: KeyboardEvent) => {
             if (boosted) {
                 boosted = false;
+                document.documentElement.toggleAttribute("data-boosted", boosted);
                 window.dispatchEvent(new CustomEvent("reactor:boost", { detail: false }));
                 i = 0;
                 return;
@@ -26,6 +27,7 @@ export default function KonamiBoost() {
                 i++;
                 if (i === SEQUENCE.length) {
                     boosted = true;
+                    document.documentElement.toggleAttribute("data-boosted", boosted);
                     i = 0;
                     window.dispatchEvent(new CustomEvent("reactor:boost", { detail: true }));
                 }
@@ -35,7 +37,10 @@ export default function KonamiBoost() {
         };
 
         window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            document.documentElement.removeAttribute("data-boosted");
+        };
     }, []);
 
     return null;

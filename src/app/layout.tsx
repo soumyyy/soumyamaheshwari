@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" data-scroll-behavior="smooth" className={`dark ${zodiak.variable} ${instrument.variable} ${commit.variable}`}>
-            <body>{children}</body>
+            <body id="top">{children}</body>
         </html>
     );
 }

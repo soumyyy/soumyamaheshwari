@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { SHOTS, numberOf, ordered, plateFor } from "@/data/work";
@@ -80,7 +81,10 @@ export default function Reel({ current, start = "shit" }: { current?: string; st
             <Link href={`/work/${project.id}`} className={styles.link} draggable={false}
               aria-current={project.id === current ? "page" : undefined}>
               <div className={styles.screen}>
-                {shots ? <Shots shots={shots} /> : (
+                {project.id === "eclipse" ? (
+                  <Image src="/projects/eclipse/logo.jpg" alt="Eclipse’s chrome profile"
+                    width={200} height={240} className={styles.eclipse} />
+                ) : shots ? <Shots shots={shots} /> : (
                   <Plate {...plate} tone={plate.kind === "image" ? "paper" : "light"} size={8} className={styles.plate} />
                 )}
               </div>

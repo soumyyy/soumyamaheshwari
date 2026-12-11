@@ -12,7 +12,17 @@ import { seedFrom, type PlateKind } from "@/lib/plates";
 export type Section = { h: string; p: string[] };
 
 /** Homepage order. */
-export const FEATURED = ["shit", "kin", "fulcrum", "room", "hft"];
+export const FEATURED = [
+    { id: "vital", caption: "see what’s slowing down my mac." },
+    { id: "shit", caption: "how many classes can i skip?" },
+    { id: "kin", caption: "find your photos with a selfie." },
+    { id: "billinsight", caption: "finds receipts in photos." },
+    { id: "stockportfolio", caption: "the family’s stocks in one view." },
+    { id: "photocortex", caption: "search my photos offline." },
+    { id: "room", caption: "one widget for lights and ac." },
+    { id: "fulcrum", caption: "drafts credit risk memos." },
+    { id: "hft", caption: "tests gold trades tick by tick." },
+];
 
 export const GROUPS: { section: Project["section"]; title: string; blurb: string }[] = [
     { section: "core", title: "the one i keep rebuilding", blurb: "five attempts, one question" },
@@ -45,13 +55,21 @@ export type PlateSpec = {
 };
 
 const PLATE: Record<string, Omit<PlateSpec, "seed">> = {
+    vital: {
+        kind: "image", src: "/projects/vital/panel.png", fit: "contain",
+        label: "vital showing cpu, memory, storage and heat", caption: "the menu bar panel",
+    },
+    stockportfolio: {
+        kind: "image", src: "/projects/stockportfolio/icon.png", fit: "contain",
+        label: "stock portfolio wordmark", caption: "the portfolio tracker",
+    },
     eclipse: {
         kind: "image", src: "/projects/eclipse/logo.jpg", fit: "contain",
         label: "the eclipse mark, a chrome head in profile, drawn in characters", caption: "eclipse, as it sees itself",
     },
     shit: {
         kind: "image", src: "/demo/posters/shit.jpg", fit: "contain",
-        label: "the shit app, drawn in characters", caption: "the app, mid semester",
+        label: "the SHIT app, drawn in characters", caption: "the app, mid semester",
     },
     billinsight: { kind: "receipt", label: "a receipt being scanned, drawn in characters", caption: "one receipt, read once" },
     fulcrum: { kind: "fulcrum", label: "a beam balancing on a pivot, drawn in characters", caption: "a report against a verdict" },
@@ -77,8 +95,8 @@ const PLATE: Record<string, Omit<PlateSpec, "seed">> = {
 /** Projects with real screenshots show those on the wall instead of a plate. */
 export const SHOTS: Record<string, [Shot] | [Shot, Shot]> = {
     shit: [
-        { src: "/projects/shit/ss-schedule.jpg", kind: "phone", alt: "the shit app's schedule: today's lectures, rooms and times" },
-        { src: "/projects/shit/ss-attendance.jpg", kind: "phone", alt: "the shit app's attendance, subject by subject" },
+        { src: "/projects/shit/ss-schedule.jpg", kind: "phone", alt: "the SHIT app's schedule: today's lectures, rooms and times" },
+        { src: "/projects/shit/ss-attendance.jpg", kind: "phone", alt: "the SHIT app's attendance, subject by subject" },
     ],
     billinsight: [
         { src: "/projects/billinsight/analytics.jpg", kind: "phone", alt: "billinsight analytics: a year of spending as one line, and where it goes by category" },

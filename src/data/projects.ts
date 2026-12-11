@@ -1,6 +1,6 @@
 export interface Project {
   id: string;
-  name: string; // heading. lowercase.
+  name: string; // display name
   who: string; // subtitle. who it was for, or the question it answered.
   summary: string; // one or two lines, always visible
   problem: string[]; // 3 paragraphs, revealed on hover or tap
@@ -11,6 +11,7 @@ export interface Project {
   poster?: string;
   github?: string;
   link?: string;
+  action?: { label: string; url?: string };
   section: "core" | "one" | "someone" | "hackathon" | "client" | "question";
   shots?: { src: string; alt: string; w: number; h: number; caption: string }[];
   writing?: { title: string; excerpt: string; handle: string; date: string; url: string }[];
@@ -28,7 +29,7 @@ export const projects: Project[] = [
     problem: [
       "a personal agent that runs continuously on a server and is reachable wherever i already am, over whatsapp or telegram. it holds memory across every conversation rather than starting fresh each time, which is the single thing that decides whether an assistant becomes useful or gets abandoned.",
       "it reads my mail, my recovery and sleep from whoop, my activity from strava, and my orders, so it has the context without being told it. a separate orchestrating agent decides what to actually do with a request, and codex handles the work that is really code.",
-      "i have rebuilt it five times over several years. each rewrite kept the same question and threw away the answer.",
+      "these days it even controls my room, from the lights to the ac. i have rebuilt it five times over several years. each rewrite kept the same question and threw away the answer.",
     ],
     stack: "",
     section: "core",
@@ -74,6 +75,7 @@ export const projects: Project[] = [
       "whoop",
       "strava",
       "gmail",
+      "room controls",
       "memory layer",
       "codex",
       "orchestrating agent",
@@ -92,6 +94,7 @@ export const projects: Project[] = [
       "it keeps a day of history locally and has a command line for people and agents. no account, analytics or telemetry.",
     ],
     stack: "swift · swiftui · macos",
+    action: { label: "get for mac", url: "https://soumyyy.github.io/vital/#install" },
     link: "https://soumyyy.github.io/vital/",
     github: "https://github.com/soumyyy/vital",
     section: "someone",
@@ -211,14 +214,14 @@ export const projects: Project[] = [
       }
     ],
     stack: "next.js · typescript · yahoo finance api",
-    link: "https://soumya-stock-portfolio.vercel.app",
+    action: { label: "view code" },
     github: "https://github.com/soumyyy/StockPortfolio",
     section: "one",
   },
   // --- an audience of someone else ---
   {
     id: "shit",
-    name: "shit",
+    name: "SHIT",
     who: "every student who has lost track of their attendance.",
     summary: "timetable management and attendance tracking, entirely on device.",
     problem: [
@@ -237,6 +240,7 @@ export const projects: Project[] = [
     ],
     stack: "react native · expo · typescript · mmkv",
     note: "live at shitsort.com",
+    action: { label: "app store", url: "https://apps.apple.com/us/app/shit-student-helper-tool/id6757696037" },
     link: "https://shitsort.com",
     video: "/demo/SHITdemo.mp4",
     videoOrientation: "portrait",
@@ -255,6 +259,7 @@ export const projects: Project[] = [
     ],
     stack: "expo · fastapi · neon postgres · tflite",
     note: "private repositories",
+    action: { label: "visit site" },
     link: "https://soumyyy.github.io/billinsight/",
     section: "client",
   },
@@ -311,6 +316,7 @@ export const projects: Project[] = [
     ],
     stack: "expo · react native · fastapi · pgvector · cloudflare r2",
     note: "live at kinforphotos.com",
+    action: { label: "open kin" },
     link: "https://kinforphotos.com",
     section: "someone",
   },

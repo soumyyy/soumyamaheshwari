@@ -1,0 +1,49 @@
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  background: #000;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background: url('/stars.svg') repeat;
+  opacity: .62;
+}
+
+/* Static fallback while WebGL loads, when unavailable or for reduced motion. */
+.flight {
+  position: absolute;
+  width: clamp(100svh, 102vw, 158svh);
+  left: 50%;
+  top: 35svh;
+  translate: -50% -50%;
+  aspect-ratio: 2;
+  mask-image: radial-gradient(ellipse 50% 49%, black 42%, transparent 100%);
+  height: auto;
+  max-width: none;
+  animation: fallback .2s .5s both;
+  filter: contrast(1.09) brightness(.68) saturate(.88);
+}
+@keyframes fallback { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .flight { animation: none; } }
+.space:has(canvas[data-live]) .flight { display: none; }
+.space:has(.flight):not(:has(canvas[data-live])) { position: absolute; }
+.space:has(.flight):not(:has(canvas[data-live])) canvas { position: sticky; top: 0; margin-top: 100svh; }
+.space canvas { position: relative; width: 100%; height: 100svh; display: block; }
+@media (width < 700px) {
+  .flight { width: max(148vw, 89svh); top: 33svh; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stars {
+      animation: travel linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100svh;
+    }
+  }
+}
+@keyframes travel { to { transform: scale(1.6); opacity: .2; } }

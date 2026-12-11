@@ -1,23 +1,29 @@
+import type { ReactNode } from "react";
 import styles from "./ExperienceItem.module.css";
 
-/* A native disclosure. It opens without script, is keyboard operable for free,
-   and the browser animates the height where it can. */
-export default function ExperienceItem({ company, role, date, location, summary, bullets }: {
-    company: string; role: string; date: string; location: string; summary: string; bullets: string[];
-}) {
+type Props = {
+    title: string;
+    role: string;
+    date: string;
+    location: string;
+    summary: string;
+    bullets: ReactNode[];
+};
+
+export default function ExperienceItem({ title, role, date, location, summary, bullets }: Props) {
     return (
         <details className={styles.item}>
             <summary>
+                <span className={styles.date}>{date}</span>
                 <span className={styles.head}>
-                    <span className={styles.company}>{company}</span>
-                    <span className={styles.date}>{date}</span>
+                    <span className={styles.title}>{title}</span>
+                    <span className={styles.role}>{role} · {location}</span>
                 </span>
-                <span className={styles.role}>{role} · {location}</span>
                 <span className={styles.summary}>{summary}</span>
-                <span className={styles.more}>what i did here</span>
+                <span className={styles.toggle} aria-hidden="true" />
             </summary>
             <ul>
-                {bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                {bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}
             </ul>
         </details>
     );

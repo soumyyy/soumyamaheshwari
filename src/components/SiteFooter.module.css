@@ -1,157 +1,117 @@
 .footer {
-  position: relative;
-  width: 100%;
-  border-top: 1px solid var(--rule);
-  background: #000;
-  overflow: hidden;
-}
-
-.view {
+  --rim: clamp(8.5rem, 14vw, 14rem);
   position: relative;
   isolation: isolate;
-  min-height: clamp(30rem, 78vh, 44rem);
-  display: flex;
-  align-items: center;
+  overflow: clip;
+  text-align: center;
+  background: linear-gradient(transparent, var(--background) 22%, #010204 68%, #0e0407);
+  color: var(--fg);
 }
 
-/* Fills the whole view. It never takes the pointer, so it stays as characters
-   over a dimmed photograph rather than swapping to the photograph on hover. */
-.photo {
-  position: absolute !important;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  --underlay: 0.55;
-}
-
-/* Darkens only the half the type sits in, and seals the top and bottom edges
-   into the black around them. */
-.scrim {
+.sky {
   position: absolute;
+  z-index: -2;
   inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, transparent 0%, transparent 34%, rgb(0 0 0 / 70%) 62%, rgb(0 0 0 / 86%) 100%),
-    linear-gradient(180deg, #000 0%, transparent 22%, transparent 72%, #000 100%);
+  background: url('/stars.svg') center;
+  mask-image: linear-gradient(transparent, black 38%);
 }
 
-.over {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: clamp(4rem, 10vh, 6rem) 28px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.invitation {
+  padding: clamp(6rem, 14svh, 10rem) 18px clamp(5.5rem, 10vw, 9rem);
 }
-.content { grid-column: 2; }
-
-.kicker {
-  margin: 0 0 1.6rem;
-  font: 0.68rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
+.invitation h2 {
+  font: clamp(4.2rem, 10.5vw, 10rem)/1.1 var(--font-display), Georgia, serif;
+  letter-spacing: -.065em;
+}
+.invitation h2 a { display: inline-flex; align-items: baseline; gap: .2em; }
+.invitation svg {
+  width: .31em;
+  height: .31em;
+  align-self: center;
   color: var(--light);
+  transition: transform .3s;
 }
-
-.heading {
-  margin: 0;
-  max-width: 16ch;
-  font: clamp(2rem, 3.8vw, 3.4rem) / 1.08 var(--font-display), Georgia, serif;
-  letter-spacing: -0.025em;
-  color: #fff;
-  text-wrap: balance;
-  /* It sits on a picture, so it carries its own shadow. */
-  text-shadow: 0 1px 26px rgb(0 0 0 / 70%);
+.invitation h2 a:hover svg { transform: translate(12%, -12%); }
+.address {
+  display: inline-block;
+  margin-top: 1.4rem;
+  color: #c0bec1;
+  font: clamp(.76rem, 1.15vw, .98rem)/1.6 var(--font-mono);
 }
+.address:hover, .foot a:hover { color: var(--light); }
 
-.actions {
+.horizon {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: var(--rim);
+}
+.sun {
+  position: absolute;
+  left: 50%;
+  width: max(720px, 100%);
+  height: 200%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(ellipse 6% 10%, #fff9de 4%, #ffd09c 26%, #ff8358ab 51%, transparent 100%),
+    radial-gradient(ellipse 35% 1%, #ffe7c5, #ff754c70 40%, transparent 100%),
+    radial-gradient(ellipse 26% 52%, #c04929dc, #690e205e 45%, transparent 85%);
+}
+.planet {
+  position: absolute;
+  width: max(160%, 780px);
+  left: 50%;
+  translate: -50% 0;
+  height: max(52vw, 360px);
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(ellipse 16% 10% at 50% 0, #e383523b, transparent),
+    linear-gradient(#130c12, var(--background) min(7vw, 90px));
+  box-shadow:
+    inset 0 2px 2px #ffd2a977, inset 0 4px 14px #ae392c55,
+    0 -1px 1px #ffd2b3, 0 -4px 14px #f26740a3, 0 -12px 60px #8a152770;
+}
+.foot {
+  height: var(--rim);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 2.2rem;
-  margin-top: clamp(2rem, 5vh, 3rem);
-  font: 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-}
-.mail {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.95rem 1.5rem;
-  border: 1px solid rgb(var(--light-rgb) / 45%);
-  border-radius: 999px;
-  color: var(--light-hot);
-  text-decoration: none;
-  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.mail::after { content: "→"; transition: transform 0.25s ease; }
-.mail:hover {
-  background: rgb(var(--light-rgb) / 8%);
-  border-color: var(--light);
-}
-.mail:hover::after { transform: translateX(4px); }
-.resume {
-  color: var(--dim);
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 4px;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.resume::after { content: " ↗"; color: var(--light); }
-.resume:hover { color: var(--fg); border-bottom-color: var(--light); }
-
-.social {
-  list-style: none;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 1.6rem 28px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 2rem;
-  border-top: 1px solid var(--rule);
-  font: 0.72rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-}
-.social a {
-  color: #C9C6BF;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.social a::after { content: " ↗"; color: var(--light); }
-.social a:hover { color: var(--light-hot); }
-
-.colophon {
-  position: relative;
-  z-index: 1;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 2.2rem 28px 1.6rem;
-  display: flex;
-  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
-  gap: 0.3rem 2rem;
-  font: 0.62rem/1.5 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--faint);
+  gap: 1.5rem;
+  padding: 0 5.5vw clamp(2rem, 3vw, 3.5rem);
+  font: .77rem/1.4 var(--font-mono);
+  color: #c9c6c3;
 }
+.credit { color: var(--faint); }
+.foot nav { display: flex; gap: clamp(1rem, 2.8vw, 3rem); }
+.foot a { padding-block: .75rem; margin-block: -.75rem; }
+.top span { color: var(--light); }
+.footer :focus-visible { outline: 1px solid var(--light); outline-offset: 4px; }
 
-.footer :focus-visible {
-  outline: 1px solid var(--light);
-  outline-offset: 5px;
-}
-
-@media (width < 860px) {
-  .view { min-height: 34rem; align-items: flex-end; }
-  /* No room for two halves, so the type sits under the figure and the scrim
-     runs down instead of across. */
-  .scrim {
-    background: linear-gradient(180deg, #000 0%, transparent 16%, rgb(0 0 0 / 35%) 40%, rgb(0 0 0 / 88%) 66%, #000 100%);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer { view-timeline-name: --footer; }
+    .sun {
+      animation: sunrise linear both;
+      animation-timeline: --footer;
+      animation-range: entry 45% entry 100%;
+    }
   }
-  .over { grid-template-columns: 1fr; padding: 3rem 20px 2.5rem; }
-  .content { grid-column: 1; }
-  .social { padding-inline: 20px; }
-  .colophon { padding-inline: 20px; }
 }
-
+@keyframes sunrise {
+  from { transform: translateY(18%); opacity: .25; }
+}
+@media (width < 850px) {
+  .footer { --rim: 11rem; }
+  .foot { flex-wrap: wrap; font-size: .69rem; align-content: end; }
+  .foot nav { order: -1; width: 100%; justify-content: center; gap: 6vw; font-size: .76rem; }
+  .credit { font-size: .63rem; }
+}
+@media (width < 380px) {
+  .foot { gap: 1.25rem .25rem; padding-inline: 4vw; }
+  .invitation h2 { font-size: 17vw; }
+  .address { font-size: .68rem; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .mail, .mail::after, .resume, .social a { transition: none; }
+  .invitation svg { transition: none; }
 }

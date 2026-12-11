@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { projects } from "@/data/projects";
 import { GROUPS, numberOf } from "@/data/work";
+import DeepSpace from "@/components/DeepSpace";
+import AppLink from "@/components/AppLink";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import styles from "./work.module.css";
@@ -16,10 +18,11 @@ export const metadata: Metadata = {
 export default function Work() {
     return (
         <main className={styles.main}>
+            <DeepSpace interior />
             <SiteNav />
             <header className={styles.masthead}>
                 <p className={styles.kicker}>{`index · ${projects.length} entries`}</p>
-                <h1>things i built</h1>
+                <h1>things i <em>built</em></h1>
                 <p>
                     grouped by who they were for. one i keep rebuilding, a few people paid for, and
                     some just answered a question and stopped.
@@ -48,7 +51,9 @@ export default function Work() {
                                     </h3>
                                     <p className={styles.who}>{project.who}</p>
                                     <p className={styles.summary}>{project.summary || project.problem[0]}</p>
-                                    <span className={styles.arrow} aria-hidden="true">→</span>
+                                    {project.action ? <AppLink project={project} /> : (
+                                        <span className={styles.arrow} aria-hidden="true">→</span>
+                                    )}
                                 </li>
                             ))}
                         </ul>

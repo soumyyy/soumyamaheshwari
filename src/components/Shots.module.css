@@ -23,7 +23,9 @@
   transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .phone { width: 41%; border-radius: 9% / 4.2%; }
-.card { width: 66%; border-radius: 7% / 12%; }
+/* Reserve the widget’s space before lazy loading, even in a wide wall tile. */
+.stage:has(.card) { aspect-ratio: var(--card-ratio, 4/3); }
+.card { width: 58%; aspect-ratio: auto 1000 / 468; border-radius: 7% / 12%; }
 
 /* A single desktop screen, held a little off square, cropped by the glass. */
 .screen { width: 90%; border-radius: 2.4% / 3.2%; }
@@ -33,7 +35,7 @@
 .phone.first { left: 8%; top: 17%; transform: rotate(-3deg); }
 .phone.second { right: 8%; top: 7%; transform: rotate(2.5deg); }
 /* Phone and widget: the widget sits across the lower right of the phone. */
-.card.second { right: 5%; bottom: 7%; top: auto; transform: rotate(-1.5deg); }
+.card.second { right: 5%; bottom: 22%; transform: rotate(-1.5deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .device { transition: none; }

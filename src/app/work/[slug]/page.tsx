@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { projects } from "@/data/projects";
 import { GROUPS, LINEAGE_DETAIL, MORE, find, numberOf, plateFor } from "@/data/work";
+import DeepSpace from "@/components/DeepSpace";
+import AppLink, { actionHref } from "@/components/AppLink";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import Plate from "@/components/Plate";
@@ -36,6 +38,9 @@ export default async function ProjectPage({ params }: Props) {
     const project = find(slug);
     if (!project) notFound();
 
+    const action = actionHref(project);
+    const website = project.link !== action ? project.link : undefined;
+    const source = project.github !== action ? project.github : undefined;
     const plate = plateFor(project);
     const group = GROUPS.find((entry) => entry.section === project.section)!;
     const more = MORE[project.id] ?? [];
@@ -47,6 +52,7 @@ export default async function ProjectPage({ params }: Props) {
 
     return (
         <main className={styles.main}>
+            <DeepSpace interior />
             <SiteNav />
 
             <header className={styles.projectHead}>
@@ -62,26 +68,32 @@ export default async function ProjectPage({ params }: Props) {
                     </h1>
                     <p className={styles.projectWho}>{project.who}</p>
 
+                    <AppLink project={project} />
                     <dl className={styles.meta}>
                         {project.stack && <div><dt>built with</dt><dd>{project.stack}</dd></div>}
                         {project.note && <div><dt>status</dt><dd className={styles.lit}>{project.note}</dd></div>}
-                        {(project.github || project.link) && (
+                        {(source || website) && (
                             <div>
                                 <dt>links</dt>
                                 <dd className={styles.links}>
-                                    {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer">live</a>}
-                                    {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">source</a>}
+                                    {website && <a href={website} target="_blank" rel="noopener noreferrer">website</a>}
+                                    {source && <a href={source} target="_blank" rel="noopener noreferrer">source</a>}
                                 </dd>
                             </div>
                         )}
                     </dl>
                 </div>
 
-                <figure className={`${styles.projectPlate} ${project.id === "eclipse" ? styles.mark : ""}`}>
-                    <Plate {...plate} tone={plate.kind === "image" ? "paper" : "light"} boot
-                        size={project.id === "eclipse" ? 7 : 9} className={styles.plate} />
-                    <Fig n={numberOf(project.id)}>{plate.caption}</Fig>
-                </figure>
+                {plate.src && ["eclipse", "stockportfolio", "vital"].includes(project.id) ? (
+                    <Image src={plate.src} width={220} height={266}
+                        alt={project.id === "eclipse" ? "Eclipse’s chrome profile" : plate.label} className={styles.mark} />
+                ) : (
+                    <figure className={styles.projectPlate}>
+                        <Plate {...plate} tone={plate.kind === "image" ? "paper" : "light"} boot
+                            size={9} className={styles.plate} />
+                        <Fig n={numberOf(project.id)}>{plate.caption}</Fig>
+                    </figure>
+                )}
             </header>
 
             <article className={styles.body}>

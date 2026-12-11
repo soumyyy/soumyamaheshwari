@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-    --background: #000000;
+    --background: #000;
     --foreground: #ffffff;
     --fg: #EDEBE6;
-    --dim: #8E8B85;
-    --faint: #5F5C57;
-    --rule: #1F1F25;
+    --dim: #abb1bb;
+    --faint: #8a95a4;
+    --rule: #222c39;
     /* The accent: parchment. Used for small marks (dots, arrows, rules, hover
        states), never for blocks of text. */
-    --light: #E3D5B8;
+    --light: #e9b9a4;
     --light-hot: #F4EDDD;
-    --light-rgb: 227 213 184;
+    --light-rgb: 233 185 164;
     /* The arc reactor keeps its own blue. Nothing else uses it. */
     --reactor: #9FDCFF;
     --accent: var(--light);
@@ -35,7 +35,7 @@ body::after {
     inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     background-size: 200px 200px;
-    opacity: 0.028;
+    opacity: 0.012;
     pointer-events: none;
     z-index: 40;
 }

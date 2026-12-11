@@ -43,7 +43,7 @@
   overflow: hidden;
   border-radius: 12px / 15px;
   border: 1px solid #1B1C22;
-  background: radial-gradient(ellipse at 50% 45%, #0A0C10 0%, #030304 75%);
+  background: #000;
   margin-bottom: 0.6rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -58,6 +58,7 @@
     radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 55%) 100%);
 }
 .plate { aspect-ratio: 4 / 3; }
+.eclipse { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; padding: 6%; }
 .card[data-active] .screen {
   border-color: rgb(var(--light-rgb) / 40%);
   box-shadow: 0 8px 24px rgb(0 0 0 / 50%);

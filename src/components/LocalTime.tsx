@@ -15,7 +15,7 @@ export default function LocalTime() {
     }, []);
 
     return (
-        <span className="label text-neutral-600">
+        <span>
             mumbai, india
             <span aria-hidden={time === null}>{time ? ` · ${time}` : ""}</span>
         </span>
