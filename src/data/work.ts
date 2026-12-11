@@ -29,7 +29,7 @@ export const GROUPS: { section: Project["section"]; title: string; blurb: string
     { section: "one", title: "an audience of one", blurb: "one user each" },
     { section: "someone", title: "an audience of someone else", blurb: "real users" },
     { section: "client", title: "client work", blurb: "paid for" },
-    { section: "hackathon", title: "hackathon bs", blurb: "two smart india hackathons" },
+    { section: "hackathon", title: "hackathon bs", blurb: "the ken’s great rewiring and two smart india hackathons" },
     { section: "question", title: "sometimes the question was enough", blurb: "built to find out" },
 ];
 
@@ -72,6 +72,10 @@ const PLATE: Record<string, Omit<PlateSpec, "seed">> = {
         label: "the SHIT app, drawn in characters", caption: "the app, mid semester",
     },
     billinsight: { kind: "receipt", label: "a receipt being scanned, drawn in characters", caption: "one receipt, read once" },
+    coverage: {
+        kind: "image", src: "/demo/posters/coverage.jpg", fit: "contain",
+        label: "coverage logo from the trailer", caption: "a second look before paying",
+    },
     fulcrum: { kind: "fulcrum", label: "a beam balancing on a pivot, drawn in characters", caption: "a report against a verdict" },
     kin: {
         kind: "image", src: "/projects/kin/guest-albums.jpg", fit: "contain",

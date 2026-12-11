@@ -264,6 +264,23 @@ export const projects: Project[] = [
     section: "client",
   },
   {
+    id: "coverage",
+    name: "coverage",
+    who: "families renewing health insurance.",
+    summary: "an agent that compares policies, calls you for approval and checks the fine print again before paying.",
+    problem: [
+      "say you approve a health insurance renewal. at checkout, the premium drops. good news, until you notice the insurer also slipped in a cap on room rent.",
+      "coverage checks the final policy against the one you approved over the phone. if the terms change, even when the price goes down, it pauses payment and asks you again.",
+      "built for the ken’s great rewiring competition.",
+    ],
+    stack: "next.js · fastapi · gnani · pine labs",
+    video: "/demo/coverage.mp4",
+    poster: "/demo/posters/coverage.jpg",
+    github: "https://github.com/soumyyy/coverageos",
+    action: { label: "watch demo", url: "/demo/coverage" },
+    section: "hackathon",
+  },
+  {
     id: "sih-bel",
     name: "sih-bel chatbot",
     who: "a technician holding an unfamiliar part.",
