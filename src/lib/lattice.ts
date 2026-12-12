@@ -56,7 +56,7 @@ const fragmentShader = `
         vec3 color = copper * max(light - .055, 0.) * .82;
         float fade = smoothstep(.5, 3., depth) * (1. - smoothstep(4., 29., depth));
         vec2 offset = gl_FragCoord.xy / viewport - .5;
-        float vignette = .32 + .68 * smoothstep(.12, .56, length(offset));
+        float vignette = .28 + .72 * smoothstep(.08, .48, length(offset));
         gl_FragColor = vec4(color, fade * visibility * vignette);
     }
 `;
@@ -153,7 +153,9 @@ export function mountLattice(canvas: HTMLCanvasElement, context: WebGL2Rendering
         }
         const entry = interior || !moving ? 1 : Math.min(1, Math.max(0, (screens - .48) / .46));
         frames.visible = entry > 0;
-        frames.material.uniforms.visibility.value = entry * (.29 + .1 * Math.max(0, 1 - Math.abs(screens - .94) * 3));
+        const brightness = mobile.matches ? .62 : .45;
+        const transitionGlow = .1 * Math.max(0, 1 - Math.abs(screens - .94) * 3);
+        frames.material.uniforms.visibility.value = entry * (brightness + transitionGlow);
 
         // Absolute distance keeps the path reversible, including anchor jumps.
         const travel = motion.matches ? 0 : Math.max(0, screens - (interior ? 0 : .48));

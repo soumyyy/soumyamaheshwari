@@ -1,8 +1,6 @@
-/// <reference types="react/canary" />
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
-import { FEATURED, SHOTS, find, ordered, plateFor } from "@/data/work";
+import { FEATURED, SHOTS, find, plateFor } from "@/data/work";
 import Plate from "@/components/Plate";
 import AppLink from "@/components/AppLink";
 import Shots from "@/components/Shots";
@@ -59,7 +57,7 @@ export default function Home() {
                 <div>
                     <h2 id="eclipse-heading">
                         <Link href="/work/eclipse">
-                            <ViewTransition name="name-eclipse"><span>eclipse</span></ViewTransition>
+                            <span>eclipse</span>
                         </Link>
                     </h2>
                     <p>my first attempt could play a song and read my calendar. as soon as i closed it,
@@ -78,10 +76,10 @@ export default function Home() {
             <section id="work" className={styles.section}>
                 <div className={styles.heading}>
                     <h2>on the <em>wall</em></h2>
-                    <Link href="/work" className={styles.go}>all {ordered.length} projects</Link>
+                    <Link href="/work" className={styles.go}>all projects</Link>
                 </div>
                 <ul className={styles.wall}>
-                    {FEATURED.map(({ id, caption }) => {
+                    {FEATURED.map(({ id, caption, shortLabel }) => {
                         const project = find(id)!;
                         const plate = plateFor(project);
                         return (
@@ -103,11 +101,11 @@ export default function Home() {
                                 <div className={styles.tileText}>
                                     <h3 className={styles.tileName}>
                                         <Link href={`/work/${project.id}`}>
-                                            <ViewTransition name={`name-${project.id}`}><span>{id === "hft" ? "hft" : id === "stockportfolio" ? "stock portfolio" : project.name}</span></ViewTransition>
+                                            <span>{id === "stockportfolio" ? "stock portfolio" : project.name}</span>
                                         </Link>
                                     </h3>
                                     <p>{caption}</p>
-                                    {project.action ? <AppLink project={project} /> : (
+                                    {project.action ? <AppLink project={project} shortLabel={shortLabel} /> : (
                                         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                             <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" strokeWidth="1.4" />
                                         </svg>
@@ -116,6 +114,21 @@ export default function Home() {
                             </li>
                         );
                     })}
+                    <li className={styles.tile}>
+                        <div className={styles.screen}>
+                            <Plate kind="noise" seed={7} size={8}
+                                label="a screen showing static" className={styles.screenPlate} />
+                        </div>
+                        <div className={styles.tileText}>
+                            <h3 className={styles.tileName}>
+                                <Link href="/work">the attic</Link>
+                            </h3>
+                            <p>everything else, and who it was for.</p>
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" />
+                            </svg>
+                        </div>
+                    </li>
                 </ul>
             </section>
 

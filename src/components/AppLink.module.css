@@ -15,8 +15,11 @@
   font: 520 .82rem/1.25 var(--font-body);
   letter-spacing: -.01em;
 }
-.action span { color: var(--light); }
+.action [aria-hidden] { color: var(--light); }
 .action:hover, .action:focus-visible { background: #37161b; border-color: #b5775c; }
+.short { display: none; }
 @media (width < 640px) {
+  .short { display: inline; }
+  .full { display: none; }
   .action { font-size: .76rem; padding: .46rem .7rem; }
 }

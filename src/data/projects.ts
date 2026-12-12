@@ -340,7 +340,7 @@ export const projects: Project[] = [
   // --- sometimes the question was enough ---
   {
     id: "hft",
-    name: "hft backtesting engine",
+    name: "HFT back testing engine",
     who: "how much of the latency story is real?",
     summary: "a high frequency backtester for gold against the dollar, written in rust.",
     problem: [

@@ -13,14 +13,14 @@ export type Section = { h: string; p: string[] };
 
 /** Homepage order. */
 export const FEATURED = [
-    { id: "vital", caption: "see what’s slowing down my mac." },
-    { id: "shit", caption: "how many classes can i skip?" },
-    { id: "kin", caption: "find your photos with a selfie." },
-    { id: "billinsight", caption: "finds receipts in photos." },
-    { id: "stockportfolio", caption: "the family’s stocks in one view." },
-    { id: "photocortex", caption: "search my photos offline." },
-    { id: "room", caption: "one widget for lights and ac." },
-    { id: "fulcrum", caption: "drafts credit risk memos." },
+    { id: "vital", shortLabel: "get", caption: "mac performance." },
+    { id: "shit", shortLabel: "get", caption: "attendance tracker." },
+    { id: "kin", shortLabel: "open", caption: "find photos by selfie." },
+    { id: "billinsight", shortLabel: "visit", caption: "receipt scanner." },
+    { id: "stockportfolio", shortLabel: "code", caption: "family holdings." },
+    { id: "photocortex", caption: "offline photo search." },
+    { id: "room", caption: "lights and ac widget." },
+    { id: "fulcrum", caption: "credit risk memos." },
     { id: "hft", caption: "tests gold trades tick by tick." },
 ];
 

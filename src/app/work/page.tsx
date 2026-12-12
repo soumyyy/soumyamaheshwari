@@ -1,7 +1,5 @@
-/// <reference types="react/canary" />
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { projects } from "@/data/projects";
 import { GROUPS, numberOf } from "@/data/work";
 import DeepSpace from "@/components/DeepSpace";
@@ -44,9 +42,7 @@ export default function Work() {
                                     <span className={styles.number}>{numberOf(project.id)}</span>
                                     <h3 className={styles.name}>
                                         <Link href={`/work/${project.id}`}>
-                                            <ViewTransition name={`name-${project.id}`}>
-                                                <span>{project.name}</span>
-                                            </ViewTransition>
+                                            <span>{project.name}</span>
                                         </Link>
                                     </h3>
                                     <p className={styles.who}>{project.who}</p>

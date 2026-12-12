@@ -24,3 +24,9 @@
 - Serve Soumya’s original portrait JPEG directly. Preserve the original colors and facial details without regeneration or filters.
 - Link Stock Portfolio directly to its GitHub repository wherever an app action appears.
 - Check the black hole with bursty touch scrolling in both directions. Keep background motion independent of page scrolling and limit mobile GPU work.
+- Keep the grid visible on phone and desktop with brighter strands on phones and a dimmer center behind the text.
+- Center the name, Portfolio, one short line about the work and the domain on the dark grid for social previews. Omit the portrait, location and black hole.
+- Use “iOS apps, agentic systems, and a few other things” in the portfolio share card.
+- Preserve the original blue wireframe brain exactly. Clear only its outer background and check transparency at 16px.
+- Keep individual black project cards in two columns on phones. Pair HFT with the attic and keep the unnumbered all projects link in the heading.
+- When editing multiple files, check each diff for accidental replacement with another file’s contents.

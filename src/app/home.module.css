@@ -128,14 +128,15 @@
 .go:hover::after { transform: translateX(4px); }
 .wall {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
 }
+.heading:has(+ .wall) { margin-bottom: 1.25rem; }
 .tile {
   --card-ratio: 16/9;
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 10px;
   background: #000;
   border: 1px solid #ffffff24;
   transition: border-color .25s, transform .3s;
@@ -157,7 +158,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .22rem .35rem;
-  padding: 1rem clamp(.8rem, 1.4vw, 1.15rem) 1.1rem;
+  padding: .65rem .95rem .9rem;
 }
 .tileName {
   color: #f4f2ee;
@@ -182,10 +183,13 @@
   .tile:hover .screen img[data-pos="second"] { translate: 3% -2%; }
   .tile:hover .screen img[data-pos="only"] { translate: 0 -3%; }
 }
+@media (width >= 940px) {
+  .tile { grid-column: span 2; }
+  .tile:nth-last-child(-n+4) { grid-column: span 3; --card-ratio: 2.7; }
+}
 @media (width < 940px) {
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wall .tile { --card-ratio: 4/3; }
-  .wall .tile:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 42% 1fr; align-items: center; --card-ratio: 2; }
+  .wall .tile { --card-ratio: 3/2; }
 }
 @media (width < 760px) {
   .hero { padding-top: max(52svh, 15rem); }
@@ -198,20 +202,33 @@
   .heading { margin-bottom: 1.5rem; }
   .heading h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .go { font-size: .68rem; gap: .4rem; }
-  .wall { gap: .75rem; }
+  .wall { gap: 6px; }
   .tile { border-radius: 10px; }
-  .tileText { padding: .8rem; gap: .2rem; }
+  .tileText { padding: .5rem .7rem .7rem; gap: .2rem; }
   .tileName { font-size: 1.035rem; }
   .tileText svg { width: .8rem; }
   .tileText p { font-size: .8rem; }
 }
 @media (width < 640px) {
-  .tileText > a { grid-area: 3 / 1 / 4 / -1; margin: .45rem 0 0; }
-  .tileText:has(> a) p { min-height: 2.8em; }
+  .section:has(.wall) { padding-inline: 14px; }
+  .wall { gap: 8px; }
+  .wall .tile { --card-ratio: 1.85; border-radius: 11px; }
+  .tileText { padding: .4rem .65rem .65rem; gap: .15rem .2rem; }
+  .tileName { font-size: .97rem; }
+  .tileText p { font-size: .77rem; text-wrap: pretty; }
+  .tileText > a {
+    margin: -.45rem 0;
+    padding: .5rem 0 .5rem .15rem;
+    gap: .2rem;
+    font-size: .73rem;
+    border: 0;
+    background: transparent;
+    color: var(--light);
+  }
 }
-@media (width < 370px) {
-  .tileText { padding: .65rem; }
-  .tileText p { font-size: .75rem; }
+@media (width < 375px) {
+  .tileText { padding-inline: .45rem; }
+  .tileName { font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .go::after, .tile, .art, .tileText svg { transition: none; }
