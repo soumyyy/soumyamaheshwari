@@ -21,7 +21,7 @@
 - Give Eclipse its own story before the project wall. Keep direct app actions separate from project stories. Link to the public agent skills collection once, without listing the skills.
 - For a phone and widget preview, match the screenshot stage to the card ratio, reserve the widget’s size before lazy loading and check both screenshots above the fade at desktop and mobile widths.
 - For the bridge portrait, preserve the surrounding water, bridge and seated pose. Use a circle with no extra zoom and check it at phone and desktop sizes.
-- Serve Soumya’s original portrait JPEG directly. Preserve the original colors and facial details without regeneration or filters.
+- Serve Soumya’s original portrait JPEG directly and apply grayscale only to the profile photo in CSS.
 - Link Stock Portfolio directly to its GitHub repository wherever an app action appears.
 - Check the black hole with bursty touch scrolling in both directions. Keep background motion independent of page scrolling and limit mobile GPU work.
 - Keep the grid visible on phone and desktop with brighter strands on phones and a dimmer center behind the text.
