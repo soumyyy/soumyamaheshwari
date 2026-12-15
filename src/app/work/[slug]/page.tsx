@@ -68,11 +68,12 @@ export default async function ProjectPage({ params }: Props) {
                     <dl className={styles.meta}>
                         {project.stack && <div><dt>built with</dt><dd>{project.stack}</dd></div>}
                         {project.note && <div><dt>status</dt><dd className={styles.lit}>{project.note}</dd></div>}
-                        {(source || website) && (
+                        {(source || website || project.xPost) && (
                             <div>
                                 <dt>links</dt>
                                 <dd className={styles.links}>
                                     {website && <a href={website} target="_blank" rel="noopener noreferrer">website</a>}
+                                    {project.xPost && <a href={project.xPost} target="_blank" rel="noopener noreferrer">post on x</a>}
                                     {source && <a href={source} target="_blank" rel="noopener noreferrer">source</a>}
                                 </dd>
                             </div>

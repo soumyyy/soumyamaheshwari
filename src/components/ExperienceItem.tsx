@@ -6,11 +6,12 @@ type Props = {
     role: string;
     date: string;
     location: string;
+    metric?: { value: string; label: string };
     summary: string;
     bullets: ReactNode[];
 };
 
-export default function ExperienceItem({ title, role, date, location, summary, bullets }: Props) {
+export default function ExperienceItem({ title, role, date, location, metric, summary, bullets }: Props) {
     return (
         <details className={styles.item}>
             <summary>
@@ -19,6 +20,11 @@ export default function ExperienceItem({ title, role, date, location, summary, b
                     <span className={styles.title}>{title}</span>
                     <span className={styles.role}>{role} · {location}</span>
                 </span>
+                {metric && (
+                    <span className={styles.metric}>
+                        <strong>{metric.value}</strong> {metric.label}
+                    </span>
+                )}
                 <span className={styles.summary}>{summary}</span>
                 <span className={styles.toggle} aria-hidden="true" />
             </summary>

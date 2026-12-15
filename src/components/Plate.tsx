@@ -1,5 +1,6 @@
 "use client";
 
+import NextImage from "next/image";
 import { useEffect, useRef } from "react";
 import { PLATES, RAMP, glyphFor, hash, type PlateKind } from "@/lib/plates";
 import styles from "./Plate.module.css";
@@ -22,6 +23,7 @@ type Props = {
     kind: PlateKind | "image";
     /** Image plates only. */
     src?: string;
+    fullColor?: boolean;
     /** Shown instead of the glyphs on hover or focus. Defaults to `src`. */
     reveal?: boolean;
     seed?: number;
@@ -50,7 +52,19 @@ const FRAME_MS = 1000 / 30;
 const OVERSCAN = 0.14; // the canvas extends past the plate so scattered glyphs are not clipped
 const CURSOR_RADIUS = 110;
 
-export default function Plate({
+export default function Plate(props: Props) {
+    if (props.fullColor && props.src) {
+        return (
+            <div className={`${styles.plate} ${props.className ?? ""}`}>
+                <NextImage src={props.src} alt={props.label} fill sizes="(max-width: 940px) 50vw, 440px"
+                    style={{ objectFit: "cover" }} />
+            </div>
+        );
+    }
+    return <GlyphPlate {...props} />;
+}
+
+function GlyphPlate({
     kind, src, reveal = true, seed = 1, label, boot = false, size = 9, tone = "light", fit = "cover", focus = 0.5, className,
 }: Props) {
     const wrapRef = useRef<HTMLDivElement>(null);

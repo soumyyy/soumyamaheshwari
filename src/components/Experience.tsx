@@ -9,6 +9,7 @@ export default function Experience() {
                 title="product & engineering"
                 role="freelance"
                 location="remote"
+                metric={{ value: "4", label: "client projects" }}
                 summary="i take client projects from the first conversation through design, launch and handover."
                 bullets={[
                     <>i built <Link href="/work/billinsight">billinsight</Link> to find receipts in a camera roll and turn them into expense records.</>,
@@ -21,9 +22,9 @@ export default function Experience() {
                 title="financial modeling & valuation"
                 role="freelance"
                 location="remote"
-                summary="i built financial models and valued startups preparing to raise money."
+                summary="i built financial models to help startup founders decide how much to ask investors for."
                 bullets={[
-                    "i used the valuations to help founders decide what to ask investors for.",
+                    "i valued each startup ahead of its fundraise.",
                     "i documented the assumptions behind each figure so founders could explain their numbers in the room.",
                 ]}
             />
@@ -32,6 +33,7 @@ export default function Experience() {
                 title="babykavach"
                 role="founder’s office"
                 location="gurugram"
+                metric={{ value: "≈25,000", label: "users" }}
                 summary="i worked on the website and app parents used to track vaccinations and medical records."
                 bullets={[
                     "i planned how to present health data to parents and worked on the react components that displayed it.",
@@ -43,9 +45,10 @@ export default function Experience() {
                 title="komma financial technologies"
                 role="founder’s office"
                 location="gurugram & pune"
-                summary="i turned the founders’ requirements for investing tools into product flows for engineers."
+                metric={{ value: "₹15 crore", label: "in assets under management" }}
+                summary="i designed user flows for komma’s investing tools and worked with engineers to ship them."
                 bullets={[
-                    "i worked with engineers to ship updates to the website and internal tools.",
+                    "i helped update the website and internal tools.",
                     "i documented how the team handled day-to-day operations and led interns across analytics, marketing and fintech research.",
                 ]}
             />

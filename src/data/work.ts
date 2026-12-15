@@ -15,12 +15,14 @@ export type Section = { h: string; p: string[] };
 export const FEATURED = [
     { id: "vital", shortLabel: "get", caption: "mac performance." },
     { id: "shit", shortLabel: "get", caption: "attendance tracker." },
+    { id: "buildbabybuild", shortLabel: "map", caption: "mumbai’s infrastructure in 3d." },
     { id: "kin", shortLabel: "open", caption: "find photos by selfie." },
     { id: "billinsight", shortLabel: "visit", caption: "receipt scanner." },
     { id: "stockportfolio", shortLabel: "code", caption: "family holdings." },
     { id: "photocortex", caption: "offline photo search." },
     { id: "room", caption: "lights and ac widget." },
     { id: "fulcrum", caption: "credit risk memos." },
+    { id: "coverage", shortLabel: "demo", caption: "health insurance renewals." },
     { id: "hft", caption: "tests gold trades tick by tick." },
 ];
 
@@ -48,6 +50,7 @@ import type { Shot } from "@/components/Shots";
 export type PlateSpec = {
     kind: PlateKind | "image";
     src?: string;
+    fullColor?: boolean;
     fit?: "cover" | "contain";
     seed: number;
     label: string;
@@ -55,6 +58,10 @@ export type PlateSpec = {
 };
 
 const PLATE: Record<string, Omit<PlateSpec, "seed">> = {
+    buildbabybuild: {
+        kind: "image", src: "/projects/buildbabybuild/mumbai.webp", fullColor: true,
+        label: "illustration of the bandra–worli sea link and mumbai’s transit routes at night", caption: "bandra–worli sea link",
+    },
     vital: {
         kind: "image", src: "/projects/vital/panel.png", fit: "contain",
         label: "vital showing cpu, memory, storage and heat", caption: "the menu bar panel",

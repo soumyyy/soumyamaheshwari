@@ -30,3 +30,4 @@
 - Preserve the original blue wireframe brain exactly. Clear only its outer background and check transparency at 16px.
 - Keep individual black project cards in two columns on phones. Pair HFT with the attic and keep the unnumbered all projects link in the heading.
 - When editing multiple files, check each diff for accidental replacement with another file’s contents.
+- Open the live project before choosing its preview. For Build Baby Build, use the custom map illustration instead of the social sharing image.

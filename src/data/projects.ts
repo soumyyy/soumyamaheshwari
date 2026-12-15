@@ -11,6 +11,7 @@ export interface Project {
   poster?: string;
   github?: string;
   link?: string;
+  xPost?: string;
   action?: { label: string; url?: string };
   section: "core" | "one" | "someone" | "hackathon" | "client" | "question";
   shots?: { src: string; alt: string; w: number; h: number; caption: string }[];
@@ -83,6 +84,22 @@ export const projects: Project[] = [
     ],
   },
   // --- an audience of one ---
+  {
+    id: "buildbabybuild",
+    name: "build baby build",
+    who: "anyone trying to make sense of mumbai’s construction.",
+    summary: "an interactive 3d map of infrastructure projects across mumbai.",
+    problem: [
+      "it’s hard to picture how a new metro line, a coastal road and a tunnel fit together when each one has its own map.",
+      "i put metro lines, sea links and tunnels on one map, from colaba to vadhvan port. you can follow a route in 3d or switch to a flat view to see where it meets the rest of the network.",
+      "pick a year to see what’s expected to open by then, or hide everything above ground to follow the tunnels.",
+    ],
+    stack: "maplibre gl js",
+    action: { label: "open map" },
+    xPost: "https://x.com/Soumymaheshwri/status/2132824959470731565",
+    link: "https://buildbabybuild.soumyamaheshwari.com/",
+    section: "someone",
+  },
   {
     id: "vital",
     name: "vital",
