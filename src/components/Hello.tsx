@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type FormEvent, type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Shape, type Strand, mountStrand } from "@/lib/strand";
 import styles from "./Hello.module.css";
 
@@ -18,7 +18,7 @@ const TOPICS: Record<string, Topic> = {
         kinds: { "full time": "clock", freelance: "laptop" },
         more: "tell me about the company and the work.",
     },
-    "something you built": {
+    "your work": {
         ask: "which one?", shape: "planet",
         kinds: { eclipse: "crescent", SHIT: "tick", kin: "camera", vital: "pulse" },
         more: "what would you like to know?",
@@ -26,14 +26,19 @@ const TOPICS: Record<string, Topic> = {
 };
 
 type Step = "topic" | "kind" | "message" | "email" | "sent";
-type Answers = { topic: string; kind: string; message: string };
+type Answers = { topic: string; kind: string; message: string; email: string };
 
-const NOTHING: Answers = { topic: "", kind: "", message: "" };
+const NOTHING: Answers = { topic: "", kind: "", message: "", email: "" };
 const PROBLEM: Record<string, string> = {
     limit: "that’s a few messages in a row. please try again in ten minutes.",
     email: "that email address doesn’t look right.",
     failed: "that didn’t send. please try again, or use the address below.",
 };
+
+const asks = (step: Step, topic?: Topic) => ({
+    topic: "what would you like to talk about?", kind: topic?.ask, message: topic?.more,
+    email: "where should i reply?", sent: "thank you. it’s on its way to me.",
+}[step] ?? "");
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -57,6 +62,8 @@ export default function Hello({ email: address }: { email: string }) {
     const head = useRef<HTMLDivElement>(null);
     const planet = useRef<HTMLSpanElement>(null);
     const strand = useRef<Strand | null>(null);
+    const thread = useRef<HTMLDivElement>(null);
+    const threadTop = useRef(0);
     const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
     const started = useRef(false);
 
@@ -83,11 +90,29 @@ export default function Hello({ email: address }: { email: string }) {
 
     useEffect(() => { strand.current?.draw(shape); }, [shape]);
 
-    // The plane forms, then falls in.
+    // New messages push the conversation up, as in any messaging app. On wide
+    // screens the thread holds one question and its height is of no interest.
+    useLayoutEffect(() => {
+        // Its top moves up as messages arrive, and down when the choices leave.
+        const top = thread.current!.offsetTop;
+        const change = threadTop.current - top;
+        threadTop.current = top;
+        if (!started.current || !change || calm() || !matchMedia("(width < 860px)").matches) return;
+        thread.current!.animate(
+            [{ transform: `translateY(${change}px)` }, { transform: "none" }],
+            { duration: 620, easing: "cubic-bezier(.22, 1, .36, 1)", composite: "add" },
+        );
+    }, [path, picked, asking]);
+
+    // The plane forms, falls in, and comes back as a tick.
     useEffect(() => {
         if (step !== "sent") return;
-        const timer = setTimeout(() => strand.current?.swallow(head.current!.getBoundingClientRect()), 800);
-        return () => clearTimeout(timer);
+        const fall = setTimeout(() => strand.current?.swallow(head.current!.getBoundingClientRect()), 800);
+        const settle = setTimeout(() => strand.current?.draw("tick"), 2500);
+        return () => {
+            clearTimeout(fall);
+            clearTimeout(settle);
+        };
     }, [step]);
 
     // Follow the conversation with focus, but do not raise a phone's keyboard
@@ -97,6 +122,11 @@ export default function Hello({ email: address }: { email: string }) {
         const field = form.current?.querySelector<HTMLElement>("[data-field]");
         const tappable = form.current?.querySelector("[data-choice]") && matchMedia("(pointer: coarse)").matches;
         (field && !tappable ? field : question.current)?.focus({ preventScroll: true });
+        // Keep the answers above the bottom of the screen, or the keyboard.
+        const screen = window.visualViewport;
+        const bottom = form.current!.querySelector("[data-answers]")!.getBoundingClientRect().bottom;
+        const hidden = bottom + 16 - (screen ? screen.offsetTop + screen.height : window.innerHeight);
+        if (hidden > 0) window.scrollBy({ top: hidden, behavior: calm() ? "auto" : "smooth" });
     }, [step, asking]);
 
     const later = (run: () => void, wait: number) => {
@@ -118,6 +148,7 @@ export default function Hello({ email: address }: { email: string }) {
 
     function pick(choice: string) {
         if (picked) return;
+        started.current = true;
         setPicked(choice);
         later(() => show([...path, step === "topic" ? "kind" : "message"],
             step === "topic" ? { topic: choice } : { kind: choice }), 720);
@@ -128,6 +159,13 @@ export default function Hello({ email: address }: { email: string }) {
         if (asking || picked || sending) return;
         if (point === 0) show(["topic"], { topic: "", kind: "" });
         else show(path.slice(0, path.indexOf("email")));
+    }
+
+    /** One question back, from the answer itself. */
+    function undo() {
+        if (asking || picked || sending) return;
+        const previous = path[path.length - 2];
+        show(path.slice(0, -1), previous === "topic" ? { topic: "", kind: "" } : previous === "kind" ? { kind: "" } : {});
     }
 
     async function send(email: string, website: string) {
@@ -148,7 +186,7 @@ export default function Hello({ email: address }: { email: string }) {
             else error = (await response.json().catch(() => ({}))).error;
         } catch { /* reported below */ }
         setSending(false);
-        if (error === "") show([...path, "sent"]);
+        if (error === "") show([...path, "sent"], { email });
         else setProblem(PROBLEM[error] ?? PROBLEM.failed);
     }
 
@@ -185,10 +223,17 @@ export default function Hello({ email: address }: { email: string }) {
         );
     }
 
-    const ask = {
-        topic: "what would you like to talk about?", kind: topic?.ask, message: topic?.more,
-        email: "where should i reply?", sent: "thank you. it’s on its way to me.",
-    }[step]!;
+    const ask = asks(step, topic);
+    // Everything said before the current question. Only phones show it.
+    const history = path.slice(0, -1).flatMap((past, index) => {
+        const typedHere = path[index + 1] === "email";
+        const answer = past === "email" ? answers.email || "no email" : typedHere ? answers.message
+            : past === "topic" ? answers.topic : answers.kind;
+        return [
+            { id: `${past}-q`, mine: false, text: asks(past, topic) },
+            { id: `${past}-a`, mine: true, text: answer },
+        ];
+    });
     const at = { topic: 0, kind: 0, message: 1, email: 2, sent: 3 }[step];
     const points = [
         { label: "about", answer: answers.kind || answers.topic },
@@ -214,6 +259,16 @@ export default function Hello({ email: address }: { email: string }) {
             </ol>
 
             <div className={styles.talk}>
+                <div className={styles.window}><div className={styles.thread} ref={thread}>
+                {history.map(({ id, mine, text }, index) => (
+                    <div key={id} className={mine ? styles.pastAnswer : styles.pastQuestion}
+                        aria-hidden={index < history.length - 1 || undefined}>
+                        {index === history.length - 1 && step !== "sent" && (
+                            <button type="button" onClick={undo} aria-label={`edit your answer: ${text}`}>edit</button>
+                        )}
+                        <span>{text}</span>
+                    </div>
+                ))}
                 <div className={styles.me}>
                     <div className={styles.head} ref={head} aria-hidden="true">
                         <Image src="/projects/eclipse/logo.jpg" alt="" width={704} height={880} sizes="120px" />
@@ -231,13 +286,16 @@ export default function Hello({ email: address }: { email: string }) {
                     </div>
                 </div>
 
+                {picked && <p aria-hidden="true" className={styles.pastAnswer} data-new><span>{picked}</span></p>}
+                </div></div>
+
                 <svg ref={line} className={styles.strand} viewBox="0 0 240 200" fill="none" aria-hidden="true">
                     <path className={styles.haze} />
                     <path className={styles.core} />
                 </svg>
 
                 <div className={styles.you}>
-                    <div className={styles.answers} key={`${step}${asking}`} data-picked={!!picked || undefined}
+                    <div className={styles.answers} data-answers key={step} data-picked={!!picked || undefined}
                         role="group" aria-label="your answer">
                         {!asking && choices && Object.keys(choices).map((choice, index) => (
                             <button key={choice} type="button" data-choice data-chosen={picked === choice || undefined}
@@ -247,14 +305,14 @@ export default function Hello({ email: address }: { email: string }) {
                                 onPointerLeave={() => setHovered("")}
                                 onFocus={() => setHovered(choice)} onBlur={() => setHovered("")}>{choice}</button>
                         ))}
-                        {!asking && step !== "sent" && (
-                            <div className={styles.field} style={order(choices ? Object.keys(choices).length : 0)}>
+                        {step !== "sent" && (
+                            <div className={styles.field} data-waiting={asking || undefined} style={order(choices ? Object.keys(choices).length : 0)}>
                                 {step === "email" ? (
                                     <input data-field name="answer" type="email" autoComplete="email" maxLength={254}
                                         placeholder="you@example.com" aria-labelledby="hello-question" />
                                 ) : (
                                     <textarea data-field name="answer" rows={1} maxLength={4000}
-                                        defaultValue={answers.message} readOnly={!!picked}
+                                        defaultValue={answers.message} readOnly={!!picked || asking}
                                         placeholder={choices ? "or type anything" : "type here"}
                                         aria-labelledby="hello-question" onKeyDown={onKeyDown} />
                                 )}

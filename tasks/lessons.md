@@ -35,3 +35,5 @@
 - Write visitor-facing questions properly: polite, complete and direct (“what would you like to talk about?”). No slang, jokes or scripted chatbot lines.
 - When a request changes how something works, keep the design and interaction Soumya already liked. Do not replace the contact conversation with a plain form.
 - In the contact conversation keep Eclipse’s logo and the text small, and use the same message bubble on both sides. Keep the three connected points that show progress.
+- On a phone the contact conversation is a message thread: replies stay at the bottom, new messages come in from below, and old ones rise and fade. No scrolling inside it.
+- Give each kind of thing its own look: messages are solid bubbles, choices are outlined pills, the typing bar is fixed. Remove anything that repeats what is already on screen before restyling it.

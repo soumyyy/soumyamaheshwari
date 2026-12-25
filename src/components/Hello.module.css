@@ -154,7 +154,7 @@ button.given:hover { text-decoration: underline; text-underline-offset: .25em; }
 .strand path { stroke-linecap: round; stroke-linejoin: round; }
 .core { stroke: #ffe3cf; stroke-width: 2.4; }
 .haze { stroke: #e4673f; stroke-width: 8; opacity: .38; filter: blur(5px); }
-[data-progress="sent"] .strand { transition: opacity .25s 1.15s; }
+[data-progress="sent"] .strand[style*="opacity: 0"] { transition: opacity .25s 1.15s; }
 
 /* ---------- the planet answers ---------- */
 
@@ -245,23 +245,147 @@ button.given:hover { text-decoration: underline; text-underline-offset: .25em; }
 .direct a { padding-block: .5rem; color: #b9b1b3; transition: color .2s; }
 .direct a:hover { color: var(--light); }
 
+.window { min-width: 0; }
+/* The typing bubble waits with the choices on wide screens. */
+@media (width >= 860px) { .field[data-waiting] { visibility: hidden; } }
+.pastQuestion, .pastAnswer { display: none; }
+
+/* On a phone it is a message thread. In order of weight: the newest question,
+   the choices, the typing bar, then everything already said. The drawing and
+   the thread share one space, and old messages dissolve where they meet. It
+   does not scroll by hand: that would catch fingers scrolling the page. */
 @media (width < 860px) {
+  .hello { max-width: 440px; margin-top: .9rem; }
+
+  /* Only the dots. The thread already shows the answers. */
+  .points { width: 7.5rem; min-height: 1rem; }
+  .points::before, .points::after { top: 4px; }
+  .points li { padding: 0; min-height: 1rem; }
+  .points li::before, .points [data-state="now"]::after { width: 9px; height: 9px; }
+  .points [data-state="now"]::before { box-shadow: none; background: var(--light); }
+  .label { position: absolute; clip-path: inset(50%); }
+  .given { display: none; }
+
   .talk {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
-    align-items: start;
-    gap: .3rem;
-    max-width: 480px;
-    /* Steady height, so the horizon stays put between questions. */
-    min-height: 32rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 28.5rem;
+    min-height: 0;
   }
-  .me { min-height: 4.6rem; gap: .7rem; }
-  .head { width: 48px; }
-  .points { min-height: 4.4rem; }
-  .strand { width: 200px; justify-self: center; }
-  .you { align-items: flex-end; }
-  .answers { flex: 1; }
+  .strand {
+    position: absolute;
+    z-index: -1;
+    top: .6rem;
+    left: 50%;
+    width: 218px;
+    translate: -50% 0;
+  }
+  .strand .core { stroke-width: 1.7; }
+  .strand .haze { stroke-width: 7; }
+
+  .window {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    overflow: clip;
+    mask-image: linear-gradient(transparent 11.5rem, #0006 13rem, #000 16rem);
+  }
+  .thread { display: flex; flex-direction: column; gap: .5rem; padding-bottom: 1rem; }
+
+  /* Messages are solid. Whoever is speaking sets the colour. */
+  .said, .pastQuestion > span, .pastAnswer > span {
+    padding: .6rem 1rem .65rem;
+    border: 0;
+    border-radius: 19px;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .said, .pastQuestion > span { border-bottom-left-radius: 5px; background: #2b1e20; }
+  .said { color: #fffaf4; }
+  .pastQuestion > span { background: #1a1315; color: #9c9294; }
+  .pastAnswer > span { border-bottom-right-radius: 5px; background: var(--light); color: #1b0d0a; }
+  .pastQuestion > span, .pastAnswer > span {
+    max-width: 82%;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .me { position: relative; padding-left: 2.9rem; }
+  .head { position: absolute; left: 0; bottom: -.15rem; width: 36px; }
+  /* The fading thread cannot blend with the sky, so soften the picture's edge. */
+  .head img { mask-image: radial-gradient(ellipse 47% 51% at 52% 50%, #000 82%, transparent); }
+  .pastQuestion, .pastAnswer { display: flex; align-items: center; }
+  .pastQuestion { padding-left: 2.9rem; }
+  .pastQuestion > span { max-width: 100%; }
+  .pastAnswer { justify-content: flex-end; gap: .2rem; }
+  .pastAnswer button {
+    min-width: 2.75rem;
+    min-height: 2.6rem;
+    font-size: .82rem;
+    color: #9c9294;
+    cursor: pointer;
+    animation: rise-in .4s .5s backwards;
+  }
+  .pastAnswer[data-new] > span { transform-origin: right bottom; animation: speak .45s cubic-bezier(.3, 1.45, .5, 1); }
+
+  /* Choices are outlined pills, so they read as things to press. They become
+     bubbles only once chosen. */
+  .you, .answers { width: 100%; }
+  .answers { flex-flow: row wrap; justify-content: flex-end; gap: .5rem; min-height: 3.25rem; }
+  .planet { display: none; }
+  .answer, .quiet {
+    padding: .55rem 1.05rem;
+    border: 1px solid #e9b9a480;
+    border-radius: 999px;
+    background: none;
+    font-size: .97rem;
+    line-height: 1.45;
+    text-decoration: none;
+    color: var(--light);
+    animation-name: rise-in;
+  }
+  .answer[data-chosen], .answer[data-chosen]:hover { opacity: 0; translate: 0 -2.6rem; scale: .95; background: none; }
+  .answers[data-picked] > .answer:not([data-chosen]) { translate: 0 .8rem; }
+
+  /* The bar is always there, in the same place. */
+  .field, .answer + .field {
+    order: 1;
+    align-items: end;
+    width: 100%;
+    margin-top: .35rem;
+    padding: .25rem .25rem .25rem 1.15rem;
+    border: 1px solid #ffffff1f;
+    border-radius: 26px;
+    background: #171012;
+    animation: none;
+  }
+  .answers[data-picked] > .field { opacity: 1; translate: none; pointer-events: auto; }
+  .field input, .field textarea { padding: .55rem 0; max-height: 7rem; }
+  .field button {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--light);
+    color: #1b0d0a;
+    transition: background .25s, color .25s;
+  }
+  .field button:hover { color: #1b0d0a; translate: none; }
+  .field:has(:placeholder-shown) button { background: #ffffff12; color: #a59b9d; }
+
+  /* The address steps back once they are talking, unless it is needed. */
+  .direct { transition: opacity .4s, visibility .4s; }
+  .hello:not([data-progress="1"]):not(:has(.problem:not(:empty))) .direct { opacity: 0; visibility: hidden; }
 }
+@keyframes rise-in { from { opacity: 0; transform: translateY(30px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .hello *, .hello *::before { animation: none !important; transition: none !important; }
