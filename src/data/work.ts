@@ -19,10 +19,8 @@ export const FEATURED = [
     { id: "kin", shortLabel: "open", caption: "find photos by selfie." },
     { id: "billinsight", shortLabel: "visit", caption: "receipt scanner." },
     { id: "stockportfolio", shortLabel: "code", caption: "family holdings." },
-    { id: "photocortex", caption: "offline photo search." },
     { id: "room", caption: "lights and ac widget." },
     { id: "fulcrum", caption: "credit risk memos." },
-    { id: "coverage", shortLabel: "demo", caption: "health insurance renewals." },
     { id: "hft", caption: "tests gold trades tick by tick." },
 ];
 

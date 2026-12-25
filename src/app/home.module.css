@@ -186,6 +186,8 @@
 }
 @media (width >= 940px) {
   .tile { grid-column: span 2; }
+  /* Ten tiles: two rows of three, then two of two at the same height. */
+  .tile:nth-last-child(-n + 4) { --card-ratio: 8/3; grid-column: span 3; }
 }
 @media (width < 940px) {
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
