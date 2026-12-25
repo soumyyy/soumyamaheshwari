@@ -18,7 +18,7 @@ export default function SiteFooter() {
                 <Hello email={email} />
             </div>
             <div className={styles.horizon} aria-hidden="true">
-                <div className={styles.sun} />
+                <div className={styles.sun} data-sun />
                 <div className={styles.planet} />
             </div>
             <div className={styles.foot}>

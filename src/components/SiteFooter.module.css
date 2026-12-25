@@ -17,10 +17,10 @@
 }
 
 .invitation {
-  padding: clamp(6rem, 14svh, 10rem) 18px clamp(5.5rem, 10vw, 9rem);
+  padding: clamp(6rem, 14svh, 10rem) 18px clamp(3.5rem, 6vw, 6rem);
 }
 .invitation h2 {
-  font: clamp(3.6rem, 8vw, 7rem)/1.1 var(--font-display), Georgia, serif;
+  font: clamp(2.6rem, 5vw, 4.2rem)/1.12 var(--font-display), Georgia, serif;
   letter-spacing: -.065em;
 }
 .foot a:hover { color: var(--light); }
@@ -43,6 +43,12 @@
     radial-gradient(ellipse 35% 1%, #ffe7c5, #ff754c70 40%, transparent 100%),
     radial-gradient(ellipse 26% 52%, #c04929dc, #690e205e 45%, transparent 85%);
 }
+/* The sun comes up a little with every answer, and flares when it is sent. */
+.sun { transition: scale 1.2s cubic-bezier(.2, .7, .2, 1), filter 1.2s; }
+.footer:has([data-progress="2"]) .sun { scale: 1.14; filter: brightness(1.12); }
+.footer:has([data-progress="3"]) .sun { scale: 1.28; filter: brightness(1.24); }
+.footer:has([data-progress="4"]) .sun { scale: 1.42; filter: brightness(1.36); }
+.footer:has([data-progress="sent"]) .sun { scale: 1.6; filter: brightness(1.5); transition-delay: .75s; }
 .planet {
   position: absolute;
   width: max(160%, 780px);
@@ -94,5 +100,7 @@
 }
 @media (width < 380px) {
   .foot { gap: 1.25rem .25rem; padding-inline: 4vw; }
-  .invitation h2 { font-size: 17vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun { transition: none; }
 }

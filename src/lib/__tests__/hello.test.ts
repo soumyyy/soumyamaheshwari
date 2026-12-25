@@ -25,6 +25,20 @@ describe("POST /api/hello", () => {
         expect(sent.text).toContain("hello");
     });
 
+    it("puts the chosen topic in the subject on one line", async () => {
+        await send({ message: "hello", topic: "a project,\nan agent" });
+        const sent = JSON.parse(mail.mock.calls[0][1].body);
+        expect(sent.subject).toBe("Website: a project, an agent");
+        expect(sent.text).toContain("About: a project, an agent");
+    });
+
+    it("shows a visitor's markup as plain text", async () => {
+        await send({ message: '<img src=x onerror="alert(1)"> & more' });
+        const { html } = JSON.parse(mail.mock.calls[0][1].body);
+        expect(html).not.toContain("<img");
+        expect(html).toContain("&#60;img");
+    });
+
     it("does not need an email address", async () => {
         expect((await send({ message: "hello" })).status).toBe(200);
         expect(JSON.parse(mail.mock.calls[0][1].body)).not.toHaveProperty("reply_to");

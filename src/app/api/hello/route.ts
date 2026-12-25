@@ -1,3 +1,5 @@
+import { compose } from "@/lib/helloMail";
+
 /* Sends a message from the footer to Soumya's inbox through Resend.
 
    RESEND_API_KEY  required
@@ -38,6 +40,7 @@ export async function POST(request: Request) {
     }
     const message = typeof body.message === "string" ? body.message.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim() : "";
+    const topic = typeof body.topic === "string" ? body.topic.replace(/\s+/g, " ").trim().slice(0, 100) : "";
     if (!message || message.length > 4000) return fail("message", 400);
     if (email && (email.length > 254 || !EMAIL.test(email))) return fail("email", 400);
     // A field people never see. Bots fill it in; let them think it worked.
@@ -57,8 +60,7 @@ export async function POST(request: Request) {
             body: JSON.stringify({
                 from: process.env.HELLO_FROM || FROM,
                 to: [process.env.HELLO_TO || TO],
-                subject: email ? `message from ${email}` : "message from your site",
-                text: `${message}\n\n${email ? `reply to: ${email}` : "no reply address given"}`,
+                ...compose(topic, message, email),
                 ...(email && { reply_to: email }),
             }),
             signal: AbortSignal.timeout(10_000),

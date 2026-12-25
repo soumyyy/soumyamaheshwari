@@ -18,7 +18,7 @@
 }
 .links { display: flex; gap: clamp(1.5rem, 3.5vw, 4rem); }
 .mail { justify-self: end; }
-.mail span { margin-left: .35rem; color: var(--light); }
+.mail > span[aria-hidden] { margin-left: .35rem; color: var(--light); }
 .nav a { transition: color .25s; padding-block: .35rem; }
 .nav a:hover { color: var(--light-hot); }
 @media (width < 850px) {
@@ -26,7 +26,7 @@
   .links a:last-child { display: none; }
   .home { font-size: 1.18rem; }
   .links { gap: 1.2rem; }
-  .mail span { margin-left: 0; }
+  .mail > span[aria-hidden] { margin-left: 0; }
 }
 
 @media (width < 640px) {

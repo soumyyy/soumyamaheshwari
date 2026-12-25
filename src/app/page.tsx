@@ -35,12 +35,12 @@ export default function Home() {
             </header>
 
             <section id="about" className={styles.about}>
-                <div className={styles.portrait}>
+                <div className={`${styles.portrait} rise`}>
                     <Image unoptimized src="/soumya-bridge.jpg" width={2000} height={1500}
                         alt="Soumya by the water with an arched bridge behind him" />
                 </div>
-                <h2>hi, i’m <em>soumya.</em></h2>
-                <div className={styles.prose}>
+                <h2 className="rise">hi, i’m <em>soumya.</em></h2>
+                <div className={`${styles.prose} rise`}>
                     <p>i spent a few years in founders’ offices, first at a fintech and then a healthtech
                         startup. somewhere in there i noticed i was writing specs for things i could just
                         make myself. ai made that easy, so i started.</p>
@@ -73,7 +73,7 @@ export default function Home() {
             </section>
 
             <section id="work" className={styles.section}>
-                <div className={styles.heading}>
+                <div className={`${styles.heading} rise`}>
                     <h2>on the <em>wall</em></h2>
                     <Link href="/work" className={styles.go}>all projects</Link>
                 </div>
@@ -82,7 +82,7 @@ export default function Home() {
                         const project = find(id)!;
                         const plate = plateFor(project);
                         return (
-                            <li key={id} className={styles.tile}>
+                            <li key={id} className={`${styles.tile} rise`}>
                                 <div className={styles.screen}>
                                     {plate.src && ["stockportfolio", "vital"].includes(id) ? (
                                         <Image src={plate.src} width={400} height={320}
@@ -113,7 +113,7 @@ export default function Home() {
                             </li>
                         );
                     })}
-                    <li className={styles.tile}>
+                    <li className={`${styles.tile} rise`}>
                         <div className={styles.screen}>
                             <Plate kind="noise" seed={7} size={8}
                                 label="a screen showing static" className={styles.screenPlate} />
@@ -132,7 +132,7 @@ export default function Home() {
             </section>
 
             <section id="experience" className={styles.section}>
-                <div className={styles.heading}>
+                <div className={`${styles.heading} rise`}>
                     <h2>experience</h2>
                     <a href="/SoumyaMaheshwariResume.pdf" className={styles.go} target="_blank" rel="noopener noreferrer">résumé</a>
                 </div>

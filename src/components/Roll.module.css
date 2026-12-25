@@ -1,0 +1,15 @@
+.roll { position: relative; display: inline-flex; overflow: clip; white-space: pre; line-height: 1.35; }
+.read { position: absolute; clip-path: inset(50%); }
+.roll i {
+  position: relative;
+  font-style: normal;
+  transition: translate .38s calc(var(--i) * 16ms) cubic-bezier(.3, 1.1, .4, 1);
+}
+.roll i::after { content: attr(data-letter); position: absolute; left: 0; top: 100%; }
+@media (hover: hover) {
+  :global(a):hover > .roll i { translate: 0 -100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll i { transition: none; }
+  :global(a):hover > .roll i { translate: none; }
+}

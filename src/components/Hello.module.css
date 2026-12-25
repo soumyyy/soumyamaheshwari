@@ -1,49 +1,268 @@
 .hello {
-  max-width: 520px;
-  margin: 2.2rem auto 0;
-  text-align: left;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1120px;
+  margin: 1.6rem auto 0;
 }
-.hello label { display: block; font-size: 1.12rem; line-height: 1.5; color: #e4e0da; }
-.hello .small { margin-top: 1.1rem; font-size: .92rem; color: #b9b6b6; }
 
-.hello textarea, .row input {
-  display: block;
+/* Where the conversation is. Each point is a small planet that lights up once
+   it has been answered, and can be pressed to go back to it. */
+.points {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(560px, 100%);
+  min-height: 4.6rem;
+  list-style: none;
+}
+.points::before, .points::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 16.667%;
+  width: 66.667%;
+  height: 1px;
+  background: #ffffff2b;
+}
+.points::after {
+  background: linear-gradient(90deg, #b8492f, var(--light));
+  box-shadow: 0 0 10px #e1674380;
+  transform: scaleX(calc(var(--at) / 2));
+  transform-origin: left;
+  transition: transform .9s cubic-bezier(.6, 0, .2, 1);
+}
+.points li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.55rem .5rem 0;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #ffffff4d;
+  background: #0a0709;
+  transition: background .4s .45s, border-color .4s .45s, box-shadow .4s .45s, scale .5s .45s cubic-bezier(.3, 1.8, .5, 1);
+}
+.points [data-state="now"]::before { border-color: var(--light); box-shadow: inset 0 0 0 3.5px #0a0709, inset 0 0 0 9px var(--light); scale: 1.15; }
+.points [data-state="now"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--light);
+  animation: ping 2.2s .6s ease-out infinite backwards;
+}
+@keyframes ping { from { opacity: .8; } to { opacity: 0; transform: scale(2.6); } }
+.points [data-state="done"]::before {
+  border-color: transparent;
+  background: radial-gradient(circle at 25% 40%, #ffe9d8, #d98f72 45%, #7a3428);
+  transition-delay: 0s;
+}
+.label { font-size: .84rem; line-height: 1.4; color: #969097; transition: color .4s .3s; }
+.points [data-state="now"] .label { color: #f7efe4; }
+.given {
+  max-width: 100%;
+  padding: .1rem .3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--light);
+  animation: land .5s cubic-bezier(.3, 1.5, .5, 1);
+}
+button.given { cursor: pointer; }
+button.given:hover { text-decoration: underline; text-underline-offset: .25em; }
+@keyframes land { from { opacity: 0; transform: translateY(26px) scale(.8); } }
+
+.talk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
   width: 100%;
-  border: 1px solid #ffffff30;
-  border-radius: 12px;
-  background: #000b;
-  /* 16px or more, or phones zoom in on focus. */
-  font: 1rem/1.55 var(--font-body);
+  min-height: 20rem;
+}
+
+/* ---------- eclipse asks ---------- */
+
+.me { display: flex; align-items: center; gap: .9rem; }
+.head {
+  flex: none;
+  width: 54px;
+  /* The picture's black falls away, leaving the head among the stars. */
+  mix-blend-mode: screen;
+  animation: breathe 5s ease-in-out infinite;
+}
+.head img { width: 100%; height: auto; }
+@keyframes breathe { 50% { transform: translateY(-4px); } }
+/* A small nod while it thinks. */
+.me:has([data-asking]) .head img { animation: nod .56s ease-in-out; transform-origin: 45% 90%; }
+@keyframes nod { 45% { transform: rotate(5deg); } }
+/* The message arrives in its mind. */
+[data-progress="sent"] .head { animation: receive 1s 1.3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes receive { 35% { transform: scale(1.18); filter: brightness(1.7) saturate(1.4); } }
+
+/* Both sides speak in the same bubble, with the corner nearest the speaker
+   tucked in. */
+.said, .answer, .field {
+  border: 1px solid #ffffff3d;
+  border-radius: 20px;
+  background: #0f0a0cd9;
+  font-size: 1rem;
+  line-height: 1.45;
   color: #f4f2ee;
 }
-.hello textarea { margin-top: .8rem; padding: .85rem 1rem; resize: vertical; }
-.hello textarea:focus, .row input:focus { border-color: var(--light); outline: none; }
-.row { display: flex; gap: .6rem; margin-top: .5rem; }
-.row input { flex: 1; min-width: 0; padding: .6rem 1rem; }
-.row button {
-  padding: .6rem 1.4rem;
-  border-radius: 12px;
+.said, .answer { padding: .65rem 1.15rem; }
+.said {
+  border-bottom-left-radius: 5px;
+  text-align: left;
+  transform-origin: left bottom;
+  animation: speak .45s cubic-bezier(.3, 1.45, .5, 1);
+}
+.answer, .field { border-bottom-right-radius: 5px; }
+@keyframes speak { from { opacity: 0; transform: scale(.7); } }
+.said h3 { font: inherit; outline: none !important; }
+.word { display: inline-block; animation: word .4s calc(var(--i) * 45ms + .08s) ease-out backwards; }
+@keyframes word { from { opacity: 0; transform: translateY(9px); filter: blur(4px); } }
+
+.dots { display: flex; align-items: center; gap: 5px; height: 1.45rem; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--light); animation: dot .7s infinite; }
+.dots i:nth-child(2) { animation-delay: .12s; }
+.dots i:nth-child(3) { animation-delay: .24s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; transform: translateY(-5px); } }
+
+/* ---------- the strand draws it ---------- */
+
+.strand {
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity .35s;
+}
+.strand path { stroke-linecap: round; stroke-linejoin: round; }
+.core { stroke: #ffe3cf; stroke-width: 2.4; }
+.haze { stroke: #e4673f; stroke-width: 8; opacity: .38; filter: blur(5px); }
+[data-progress="sent"] .strand { transition: opacity .25s 1.15s; }
+
+/* ---------- the planet answers ---------- */
+
+.you { display: flex; align-items: center; justify-content: flex-end; gap: 1.1rem; }
+.planet {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 18% 42%, #ffe9d8, #d98f72 38%, #4a1d20 80%);
+  box-shadow: 0 0 26px #e9a58838;
+}
+.answers { display: flex; flex-direction: column; align-items: flex-end; gap: .55rem; min-width: 0; }
+.answer, .field {
+  animation: reply .5s calc(var(--i) * 75ms + .28s) cubic-bezier(.3, 1.45, .5, 1) backwards;
+}
+@keyframes reply { from { opacity: 0; transform: translateX(34px) scale(.8); } }
+.answer {
+  cursor: pointer;
+  transform-origin: right center;
+  transition: border-color .25s, background .25s, color .25s, translate .3s, opacity .3s, scale .3s;
+}
+.answer:is(:hover, :focus-visible) { border-color: var(--light); background: #2a1415; translate: -8px 0; }
+.answer:active { scale: .95; }
+.answer[data-chosen], .answer[data-chosen]:hover {
+  border-color: var(--light);
   background: var(--light);
   color: #1b0d0a;
+  translate: -14px 0;
+  scale: 1.06;
+}
+.answers[data-picked] > :not([data-chosen]) { opacity: 0; translate: 26px 0; pointer-events: none; }
+
+/* Typing is the second way to answer, so it stands apart and quieter. */
+.answer + .field { margin-top: .75rem; }
+.quiet {
+  padding: .5rem .3rem;
+  font-size: .9rem;
+  color: #b9b1b3;
+  text-decoration: underline;
+  text-decoration-color: #ffffff3d;
+  text-underline-offset: .3em;
   cursor: pointer;
-  transition: background .2s;
+  animation: reply .5s calc(var(--i) * 75ms + .28s) cubic-bezier(.3, 1.45, .5, 1) backwards;
 }
-.row button:hover { background: var(--light-hot); }
-.row button:disabled { opacity: .6; cursor: default; }
-.trap { position: absolute; left: -9999px; }
-
-.sent { text-align: center; font-size: 1.12rem; line-height: 1.6; color: #e4e0da; }
-.problem:not(:empty) { margin-top: .9rem; font-size: .94rem; color: var(--light); }
-
-.direct {
+.quiet:hover { color: var(--light-hot); }
+.field {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: .2rem .9rem;
-  margin-top: 2.4rem;
-  font: clamp(.76rem, 1.15vw, .9rem)/1.6 var(--font-mono);
-  color: #c0bec1;
+  align-items: end;
+  width: min(290px, 100%);
+  padding: .1rem .2rem .1rem 1rem;
+  transition: border-color .25s, opacity .3s, translate .3s;
 }
-.direct a:hover, .direct button:hover { color: var(--light-hot); }
-.direct button { padding: .3rem 0; min-width: 6ch; color: var(--light); cursor: pointer; }
+.field:focus-within { border-color: var(--light); }
+.field input, .field textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-height: 10rem;
+  padding: .55rem 0;
+  background: none;
+  /* 16px or more, or phones zoom in on focus. */
+  font: 1rem/1.5 var(--font-body);
+  color: inherit;
+  resize: none;
+  field-sizing: content;
+  outline: none !important; /* the bubble lights up instead */
+}
+.field ::placeholder { color: #918a8c; }
+.field button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--light);
+  cursor: pointer;
+  transition: translate .25s, color .25s;
+}
+.field button:hover { color: var(--light-hot); translate: 0 -2px; }
+.field svg { width: 1.15rem; }
+.hello button:disabled { opacity: .55; cursor: default; }
+
+.problem { min-height: 1.6rem; font-size: .92rem; color: var(--light); }
+.trap { position: absolute; left: -9999px; }
+.direct { font-size: .84rem; line-height: 1.5; color: #8f888c; }
+.direct a { padding-block: .5rem; color: #b9b1b3; transition: color .2s; }
+.direct a:hover { color: var(--light); }
+
+@media (width < 860px) {
+  .talk {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: .3rem;
+    max-width: 480px;
+    /* Steady height, so the horizon stays put between questions. */
+    min-height: 32rem;
+  }
+  .me { min-height: 4.6rem; gap: .7rem; }
+  .head { width: 48px; }
+  .points { min-height: 4.4rem; }
+  .strand { width: 200px; justify-self: center; }
+  .you { align-items: flex-end; }
+  .answers { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello *, .hello *::before { animation: none !important; transition: none !important; }
+}

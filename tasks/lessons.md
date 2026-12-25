@@ -33,3 +33,5 @@
 - Open the live project before choosing its preview. For Build Baby Build, use the custom map illustration instead of the social sharing image.
 - Soumya likes pages that talk back: conversational interaction such as a short back-and-forth before the email. Offer it before a plain contact link, and keep email one tap away.
 - Write visitor-facing questions properly: polite, complete and direct (“what would you like to talk about?”). No slang, jokes or scripted chatbot lines.
+- When a request changes how something works, keep the design and interaction Soumya already liked. Do not replace the contact conversation with a plain form.
+- In the contact conversation keep Eclipse’s logo and the text small, and use the same message bubble on both sides. Keep the three connected points that show progress.
