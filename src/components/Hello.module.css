@@ -1,67 +1,39 @@
 .hello {
-  max-width: 560px;
+  max-width: 520px;
   margin: 2.2rem auto 0;
   text-align: left;
 }
-.step { outline: none !important; }
-.step + .step { margin-top: 1.4rem; }
-.step + .step { animation: arrive .35s ease-out; }
-@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
-.step > p, .step label {
-  display: block;
-  font-size: 1.12rem;
-  line-height: 1.5;
-  color: #e4e0da;
-}
+.hello label { display: block; font-size: 1.12rem; line-height: 1.5; color: #e4e0da; }
+.hello .small { margin-top: 1.1rem; font-size: .92rem; color: #b9b6b6; }
 
-.options { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
-.options button, .answer {
-  padding: .62rem 1.05rem;
-  border: 1px solid #ffffff30;
-  border-radius: 999px;
-  background: #000b;
-  font-size: .94rem;
-  line-height: 1.35;
-  color: #f4f2ee;
-  cursor: pointer;
-  transition: border-color .2s, background .2s, color .2s;
-}
-.options button:hover { border-color: var(--light); color: var(--light-hot); }
-/* The visitor's side of it. */
-.answer {
-  display: block;
-  margin: .8rem 0 0 auto;
-  border-color: transparent;
-  border-bottom-right-radius: 5px;
-  background: var(--light);
-  color: #1b0d0a;
-}
-.answer:hover { background: var(--light-hot); }
-
-.step textarea {
+.hello textarea, .row input {
   display: block;
   width: 100%;
-  margin-top: .8rem;
-  padding: .85rem 1rem;
   border: 1px solid #ffffff30;
   border-radius: 12px;
   background: #000b;
+  /* 16px or more, or phones zoom in on focus. */
   font: 1rem/1.55 var(--font-body);
   color: #f4f2ee;
-  resize: vertical;
 }
-.step textarea:focus { border-color: var(--light); outline: none; }
-.send {
-  display: table;
-  margin: .9rem 0 0 auto;
-  padding: .62rem 1.15rem;
-  border-radius: 999px;
+.hello textarea { margin-top: .8rem; padding: .85rem 1rem; resize: vertical; }
+.hello textarea:focus, .row input:focus { border-color: var(--light); outline: none; }
+.row { display: flex; gap: .6rem; margin-top: .5rem; }
+.row input { flex: 1; min-width: 0; padding: .6rem 1rem; }
+.row button {
+  padding: .6rem 1.4rem;
+  border-radius: 12px;
   background: var(--light);
-  font-size: .94rem;
   color: #1b0d0a;
+  cursor: pointer;
   transition: background .2s;
 }
-.send:hover { background: var(--light-hot); }
+.row button:hover { background: var(--light-hot); }
+.row button:disabled { opacity: .6; cursor: default; }
+.trap { position: absolute; left: -9999px; }
+
+.sent { text-align: center; font-size: 1.12rem; line-height: 1.6; color: #e4e0da; }
+.problem:not(:empty) { margin-top: .9rem; font-size: .94rem; color: var(--light); }
 
 .direct {
   display: flex;
@@ -75,7 +47,3 @@
 }
 .direct a:hover, .direct button:hover { color: var(--light-hot); }
 .direct button { padding: .3rem 0; min-width: 6ch; color: var(--light); cursor: pointer; }
-
-@media (prefers-reduced-motion: reduce) {
-  .step + .step { animation: none; }
-}

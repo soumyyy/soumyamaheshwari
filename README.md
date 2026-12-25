@@ -11,3 +11,7 @@ i'm a compulsive tinkerer. obsessed with the entire process of how things are bu
 ```
 npm run dev
 ```
+
+## Messages
+
+The form in the footer posts to `/api/hello`, which emails the message through [Resend](https://resend.com). Set `RESEND_API_KEY` in Vercel, and in `.env.local` to send from a local server. `HELLO_TO` and `HELLO_FROM` are optional; `src/app/api/hello/route.ts` explains them.
