@@ -12,24 +12,23 @@ const PROBLEM: Partial<Record<Status, string>> = {
 };
 
 export default function Hello({ email: address }: { email: string }) {
-    const [message, setMessage] = useState("");
-    const [email, setEmail] = useState("");
     const [status, setStatus] = useState<Status>("idle");
     const [copied, setCopied] = useState(false);
 
     async function send(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (status === "sending" || !message.trim()) return;
-        const website = new FormData(event.currentTarget).get("website");
+        if (status === "sending") return;
+        // Read from the form rather than state, so anything typed before the
+        // page finished loading still counts.
+        const fields = Object.fromEntries(new FormData(event.currentTarget));
         setStatus("sending");
         try {
             const response = await fetch("/api/hello", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message, email, website }),
+                body: JSON.stringify(fields),
             });
             if (response.ok) {
-                setMessage("");
                 setStatus("sent");
                 return;
             }
@@ -53,12 +52,10 @@ export default function Hello({ email: address }: { email: string }) {
             {status !== "sent" && (
                 <form onSubmit={send}>
                     <label htmlFor="hello-message">what would you like to talk about?</label>
-                    <textarea id="hello-message" rows={4} maxLength={4000} required value={message}
-                        onChange={(event) => setMessage(event.target.value)} />
+                    <textarea id="hello-message" name="message" rows={4} maxLength={4000} required />
                     <label htmlFor="hello-email" className={styles.small}>your email, if you’d like a reply</label>
                     <div className={styles.row}>
-                        <input id="hello-email" type="email" autoComplete="email" maxLength={254} value={email}
-                            onChange={(event) => setEmail(event.target.value)} />
+                        <input id="hello-email" name="email" type="email" autoComplete="email" maxLength={254} />
                         <button type="submit" disabled={status === "sending"}>
                             {status === "sending" ? "sending" : "send"}
                         </button>
