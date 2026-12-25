@@ -31,3 +31,5 @@
 - Keep individual black project cards in two columns on phones. Pair HFT with the attic and keep the unnumbered all projects link in the heading.
 - When editing multiple files, check each diff for accidental replacement with another file’s contents.
 - Open the live project before choosing its preview. For Build Baby Build, use the custom map illustration instead of the social sharing image.
+- Soumya likes pages that talk back: conversational interaction such as a short back-and-forth before the email. Offer it before a plain contact link, and keep email one tap away.
+- Write visitor-facing questions properly: polite, complete and direct (“what would you like to talk about?”). No slang, jokes or scripted chatbot lines.

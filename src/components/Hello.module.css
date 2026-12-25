@@ -1,0 +1,81 @@
+.hello {
+  max-width: 560px;
+  margin: 2.2rem auto 0;
+  text-align: left;
+}
+.step { outline: none !important; }
+.step + .step { margin-top: 1.4rem; }
+.step + .step { animation: arrive .35s ease-out; }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+.step > p, .step label {
+  display: block;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: #e4e0da;
+}
+
+.options { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+.options button, .answer {
+  padding: .62rem 1.05rem;
+  border: 1px solid #ffffff30;
+  border-radius: 999px;
+  background: #000b;
+  font-size: .94rem;
+  line-height: 1.35;
+  color: #f4f2ee;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.options button:hover { border-color: var(--light); color: var(--light-hot); }
+/* The visitor's side of it. */
+.answer {
+  display: block;
+  margin: .8rem 0 0 auto;
+  border-color: transparent;
+  border-bottom-right-radius: 5px;
+  background: var(--light);
+  color: #1b0d0a;
+}
+.answer:hover { background: var(--light-hot); }
+
+.step textarea {
+  display: block;
+  width: 100%;
+  margin-top: .8rem;
+  padding: .85rem 1rem;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  background: #000b;
+  font: 1rem/1.55 var(--font-body);
+  color: #f4f2ee;
+  resize: vertical;
+}
+.step textarea:focus { border-color: var(--light); outline: none; }
+.send {
+  display: table;
+  margin: .9rem 0 0 auto;
+  padding: .62rem 1.15rem;
+  border-radius: 999px;
+  background: var(--light);
+  font-size: .94rem;
+  color: #1b0d0a;
+  transition: background .2s;
+}
+.send:hover { background: var(--light-hot); }
+
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .2rem .9rem;
+  margin-top: 2.4rem;
+  font: clamp(.76rem, 1.15vw, .9rem)/1.6 var(--font-mono);
+  color: #c0bec1;
+}
+.direct a:hover, .direct button:hover { color: var(--light-hot); }
+.direct button { padding: .3rem 0; min-width: 6ch; color: var(--light); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step + .step { animation: none; }
+}

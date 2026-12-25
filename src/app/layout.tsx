@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import DeepSpace from '@/components/DeepSpace';
 import './globals.css';
 
 const zodiak = localFont({
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" data-scroll-behavior="smooth" className={`dark ${zodiak.variable} ${instrument.variable} ${commit.variable}`}>
-            <body id="top">{children}</body>
+            <body id="top"><DeepSpace />{children}</body>
         </html>
     );
 }

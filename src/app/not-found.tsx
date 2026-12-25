@@ -6,7 +6,7 @@ import styles from "./work/work.module.css";
 export default function NotFound() {
     return (
         <main className={styles.main}>
-            <SiteNav />
+            <SiteNav hello="mailto:soumyamaheshwari1234@gmail.com" />
             <div className={styles.lost}>
                 <Plate kind="corona" boot label="a total eclipse, drawn in characters" className={styles.lostPlate} />
                 <p className={styles.kicker}>404</p>

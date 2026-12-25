@@ -14,6 +14,16 @@
   text-align: center;
   text-shadow: 0 2px 18px #000, 0 0 60px #000;
 }
+/* Over the black hole. Sideways drags bend it, vertical ones scroll. */
+.grab {
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(57svh, 15rem);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
 .hero h1 {
   font: clamp(2.5rem, min(5.5vw, 8.6svh), 5.5rem)/1.12 var(--font-display), Georgia, serif;
   letter-spacing: -.05em;

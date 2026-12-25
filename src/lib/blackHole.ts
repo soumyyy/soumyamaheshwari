@@ -1,4 +1,4 @@
-import { Mesh, PlaneGeometry, ShaderMaterial } from "three";
+import { Mesh, PlaneGeometry, ShaderMaterial, Vector2 } from "three";
 
 // Analytic lensing on a screen-sized plane. The outer disk and the curved
 // image behind the shadow share the same rotating field of gas.
@@ -10,7 +10,9 @@ export function createBlackHole() {
         uniforms: {
             aspect: { value: 1 },
             radius: { value: .15 },
-            center: { value: .65 },
+            center: { value: new Vector2(.5, .65) },
+            finger: { value: new Vector2() },
+            pull: { value: new Vector2() },
             time: { value: 0 },
             strength: { value: 1 },
             boost: { value: false },
@@ -24,7 +26,8 @@ export function createBlackHole() {
         `,
         fragmentShader: `
             varying vec2 screen;
-            uniform float aspect, radius, center, time, strength;
+            uniform float aspect, radius, time, strength;
+            uniform vec2 center, finger, pull;
             uniform bool boost;
 
             float hash(vec2 p) {
@@ -41,7 +44,11 @@ export function createBlackHole() {
             }
 
             void main() {
-                vec2 p = (screen - vec2(.5,center)) * vec2(aspect,1.) / radius;
+                vec2 p = (screen - center) * vec2(aspect,1.) / radius;
+                // Drag the light along with the finger, fading with distance.
+                // All of it is measured in radii from the centre.
+                vec2 reach = (p - finger) / 1.9;
+                p -= pull * (.22 + .78 * exp(-dot(reach, reach)));
                 p = mat2(.996,-.089,.089,.996) * p;
                 float r = length(p);
                 float aa = max(fwidth(r), .001);

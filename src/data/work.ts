@@ -43,6 +43,41 @@ export const numberOf = (id: string) =>
 
 export const find = (id: string) => projects.find((project) => project.id === id);
 
+/** The month each project began, from the first commit or the repository's
+    creation date. sih-bel is dated by its hackathon, not its later upload. */
+export const STARTED: Record<string, string> = {
+    "sih-bel": "2024-12",
+    photocortex: "2025-02",
+    stockportfolio: "2025-03",
+    bykritika: "2025-03",
+    kin: "2025-07",
+    kochimetro: "2025-09",
+    hft: "2025-09",
+    "ace-rl": "2025-10",
+    "alphafold-nano": "2025-11",
+    vanshita: "2025-11",
+    shit: "2025-12",
+    fulcrum: "2026-02",
+    room: "2026-04",
+    glai: "2026-04",
+    coverage: "2026-09",
+    vital: "2026-11",
+    billinsight: "2026-11",
+    splice: "2026-11",
+    buildbabybuild: "2026-12",
+};
+
+/* Shorter names, so they fit beside each other in the orbit view. */
+const SHORT: Record<string, string> = {
+    hft: "hft engine", stockportfolio: "stock portfolio", kochimetro: "kochi metro",
+    "sih-bel": "sih-bel", "ace-rl": "ace + rl", vanshita: "vanshita", bykritika: "kritika",
+};
+
+/** Everything that circles eclipse in the attic. */
+export const ORBITING = projects
+    .filter((project) => project.id in STARTED)
+    .map((project) => ({ id: project.id, name: SHORT[project.id] ?? project.name, started: STARTED[project.id] }));
+
 import type { Shot } from "@/components/Shots";
 
 export type PlateSpec = {

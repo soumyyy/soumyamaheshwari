@@ -21,6 +21,7 @@
 }
 
 body {
+    position: relative; /* the still background scrolls with the page */
     color: var(--foreground);
     background: var(--background);
     font-family: var(--font-body);
@@ -60,6 +61,15 @@ body::after {
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+[data-grabbing], [data-grabbing] * { cursor: grabbing !important; }
+
+/* Page changes fly the camera behind the page. Let the words arrive after. */
+[data-flying] body > main { animation: surface .7s .12s ease-out both; }
+@keyframes surface { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    [data-flying] body > main { animation: none; }
+}
 
 /* Blocks rise into place as they enter, driven by scroll position rather than
    by script. Where the browser cannot do that, they are simply there. */

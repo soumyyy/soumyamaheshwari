@@ -18,25 +18,9 @@
 
 /* ---------- index ---------- */
 
-.masthead {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: clamp(9rem, 19vh, 12rem) 28px clamp(3rem, 8vh, 5rem);
-}
-.masthead h1 {
-  margin: 1.4rem 0 0;
-  font: clamp(3rem, 9vw, 7.5rem) / 0.95 var(--font-display), Georgia, serif;
-  letter-spacing: -0.035em;
-  color: #fff;
-}
-.masthead > p:last-child {
-  margin: 1.8rem 0 0;
-  max-width: 46ch;
-  line-height: 1.65;
-  color: var(--dim);
-}
-
 .group {
+  position: relative; /* above the orbits as they fade */
+  z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 28px clamp(3rem, 8vh, 5rem);
@@ -385,7 +369,7 @@
   justify-content: center;
   gap: 1.2rem;
 }
-.lostPlate { width: 220px; aspect-ratio: 1; margin-bottom: 1rem; }
+.lost .lostPlate { width: 220px; aspect-ratio: 1; margin-bottom: 1rem; }
 .lost h1 {
   margin: 0;
   font: clamp(2rem, 5vw, 3.2rem) / 1.1 var(--font-display), Georgia, serif;
@@ -399,7 +383,7 @@
 /* ---------- narrow ---------- */
 
 @media (width < 860px) {
-  .masthead, .group, .projectHead, .body { padding-inline: 20px; }
+  .group, .projectHead, .body { padding-inline: 20px; }
   .projectHead { grid-template-columns: 1fr; }
   .projectPlate { order: -1; width: 100%; max-width: 320px; justify-self: center; }
   .back { order: -2; }

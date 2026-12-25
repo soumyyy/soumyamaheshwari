@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { GROUPS, LINEAGE_DETAIL, MORE, find, numberOf, plateFor } from "@/data/work";
-import DeepSpace from "@/components/DeepSpace";
 import AppLink, { actionHref } from "@/components/AppLink";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
@@ -50,7 +49,6 @@ export default async function ProjectPage({ params }: Props) {
 
     return (
         <main className={styles.main}>
-            <DeepSpace interior />
             <SiteNav />
 
             <header className={styles.projectHead}>

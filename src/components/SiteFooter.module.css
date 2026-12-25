@@ -20,25 +20,10 @@
   padding: clamp(6rem, 14svh, 10rem) 18px clamp(5.5rem, 10vw, 9rem);
 }
 .invitation h2 {
-  font: clamp(4.2rem, 10.5vw, 10rem)/1.1 var(--font-display), Georgia, serif;
+  font: clamp(3.6rem, 8vw, 7rem)/1.1 var(--font-display), Georgia, serif;
   letter-spacing: -.065em;
 }
-.invitation h2 a { display: inline-flex; align-items: baseline; gap: .2em; }
-.invitation svg {
-  width: .31em;
-  height: .31em;
-  align-self: center;
-  color: var(--light);
-  transition: transform .3s;
-}
-.invitation h2 a:hover svg { transform: translate(12%, -12%); }
-.address {
-  display: inline-block;
-  margin-top: 1.4rem;
-  color: #c0bec1;
-  font: clamp(.76rem, 1.15vw, .98rem)/1.6 var(--font-mono);
-}
-.address:hover, .foot a:hover { color: var(--light); }
+.foot a:hover { color: var(--light); }
 
 .horizon {
   position: absolute;
@@ -110,8 +95,4 @@
 @media (width < 380px) {
   .foot { gap: 1.25rem .25rem; padding-inline: 4vw; }
   .invitation h2 { font-size: 17vw; }
-  .address { font-size: .68rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .invitation svg { transition: none; }
 }

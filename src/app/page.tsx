@@ -4,7 +4,6 @@ import { FEATURED, SHOTS, find, plateFor } from "@/data/work";
 import Plate from "@/components/Plate";
 import AppLink from "@/components/AppLink";
 import Shots from "@/components/Shots";
-import DeepSpace from "@/components/DeepSpace";
 import SiteNav from "@/components/SiteNav";
 import WallDemo from "@/components/WallDemo";
 import ContributionGrid from "@/components/ContributionGrid";
@@ -19,9 +18,9 @@ export default function Home() {
     return (
         <main className={styles.main}>
             <KonamiBoost />
-            <DeepSpace />
             <SiteNav />
             <header className={styles.hero}>
+                <div className={styles.grab} data-grab aria-hidden="true" />
                 <h1>i build things <em>now and then.</em></h1>
                 <p>agents, ios apps and small tools for myself and a few clients.</p>
                 <div className={styles.baseline}>
